@@ -1,0 +1,5 @@
+{
+  "sources": "Sources", "pgmPvw": "Preview / Programme (moteur vidéo)", "projectionIndependent": "Projection salle (indépendante)", "destinations": "Destinations", "recording": "Enregistrement",
+  "shortcuts": "Raccourcis : F1–F8 scènes · T take · R enregistrement · Espace GO projection",
+  "multiview.title": "Multiview caméras", "multiview.none": "Aucune caméra appairée.", "multiview.count": "{n} en ligne sur {total}", "multiview.start": "Afficher la mosaïque", "multiview.stop": "Arrêter la mosaïque", "multiview.limited": "Mosaïque limitée à {max} flux pour préserver le processeur."
+}

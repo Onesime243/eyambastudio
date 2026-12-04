@@ -1,0 +1,16 @@
+{
+  "appName": "Eyambastudio",
+  "nav.home": "Accueil", "nav.services": "Cultes", "nav.bible": "Bible", "nav.songs": "Chants", "nav.media": "Médias", "nav.cameras": "Caméras",
+  "nav.control": "Régie", "nav.broadcast": "Diffusion", "nav.recordings": "Enregistrements", "nav.settings": "Paramètres",
+  "status.connected": "Connecté", "status.connecting": "Connexion…", "status.disconnected": "Déconnecté du service local",
+  "status.engine": "Moteur", "status.recording": "ENR", "status.live": "DIRECT", "status.rehearsal": "RÉPÉTITION", "status.simulated": "SIMULÉ", "status.devMode": "Mode développeur",
+  "action.save": "Enregistrer", "action.cancel": "Annuler", "action.delete": "Supprimer", "action.confirm": "Confirmer", "action.close": "Fermer", "action.add": "Ajouter", "action.edit": "Modifier", "action.import": "Importer", "action.search": "Rechercher", "action.refresh": "Actualiser", "action.logout": "Se déconnecter", "action.back": "Retour",
+  "confirm.title": "Confirmation requise", "confirm.irreversible": "Cette action est irréversible.",
+  "error.generic": "Une erreur est survenue.", "error.forbidden": "Vous n'avez pas la permission nécessaire.", "loading": "Chargement…", "empty": "Rien à afficher.",
+  "login.title": "Connexion à la régie", "login.username": "Identifiant", "login.password": "Mot de passe", "login.submit": "Se connecter", "login.hint": "Comptes locaux, créés par un administrateur.",
+  "setup.title": "Première configuration", "setup.intro": "Bienvenue. Créez l'église et le premier compte administrateur. Aucun compte en ligne n'est requis.",
+  "setup.churchName": "Nom de l'église", "setup.locale": "Langue de l'interface", "setup.timezone": "Fuseau horaire", "setup.adminUser": "Identifiant administrateur", "setup.adminName": "Nom affiché", "setup.adminPassword": "Mot de passe (10 caractères minimum)", "setup.submit": "Créer et commencer",
+  "home.welcome": "Bienvenue, {name}", "home.quick": "Accès rapide", "home.nextService": "Prochain culte", "home.checklist": "Avant le culte", "home.check.displays": "Écrans affectés", "home.check.engine": "Moteur vidéo connecté", "home.check.cameras": "Caméras en ligne", "home.check.destinations": "Destinations prêtes", "home.check.disk": "Espace disque",
+  "role.admin": "Administrateur", "role.projection": "Opérateur projection", "role.video": "Réalisateur vidéo", "role.audio": "Opérateur audio", "role.observer": "Observateur",
+  "mode.rehearsal": "Mode répétition (aucune publication)", "mode.rehearsal.on": "Répétition active : les destinations ne publient pas."
+}

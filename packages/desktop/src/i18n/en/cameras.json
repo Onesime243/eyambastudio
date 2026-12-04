@@ -1,0 +1,23 @@
+{
+  "title": "Cameras and smartphones",
+  "addPhone": "Add a smartphone", "addSource": "Add a source", "previews": "Previews", "previewsOn": "Previews on", "previewsOff": "Previews paused",
+  "pair.title": "Pair a smartphone", "pair.intro": "On the phone, scan this QR code or open the address below and enter the code. The code is valid for 10 minutes.",
+  "pair.code": "Code", "pair.url": "Address", "pair.copyUrl": "Copy address", "pair.copied": "Copied to clipboard.", "pair.expires": "Expires at {time}",
+  "pair.tips": "Network tips", "pair.tip1": "Phone and control room on the same Wi-Fi (ideally a dedicated 5 GHz network), control room on Ethernet.", "pair.tip2": "Certificate warning on the phone: accept once, or install the local CA (Settings › Network).", "pair.tip3": "Keep the phone screen on and the page in the foreground for the whole service.",
+  "pair.generating": "Generating QR code…", "pair.failed": "Could not create the pairing session.", "pair.cancel": "Cancel request", "pair.waiting": "Waiting for the phone…", "pair.claimed": "Phone connected: approve it below.",
+  "pending.title": "Pending requests", "pending.empty": "No pending request.", "pending.label": "Camera name", "pending.approve": "Approve", "pending.reject": "Decline", "pending.device": "Device", "pending.waitingPhone": "QR shown, waiting for the phone", "pending.code": "code {code}",
+  "sources.title": "Sources", "sources.empty": "No source yet. Add a smartphone or declare a USB, HDMI, IP camera, a screen or a file.",
+  "status.offline": "Offline", "status.connecting": "Connecting…", "status.online": "Online", "status.degraded": "Weak signal", "status.revoked": "Revoked",
+  "kind.phone": "Smartphone", "kind.usb": "USB camera", "kind.capture": "HDMI/SDI capture", "kind.ip": "IP camera", "kind.screen": "Screen", "kind.file": "File",
+  "stat.resolution": "Resolution", "stat.bitrate": "Bitrate", "stat.latency": "Latency", "stat.battery": "Battery", "stat.lost": "Packets lost", "stat.lens": "Lens", "stat.lastSeen": "Seen",
+  "action.revoke": "Revoke", "action.rename": "Rename", "action.copyObs": "Copy OBS URL", "action.delete": "Delete", "action.edit": "Edit", "action.openFeed": "Open feed",
+  "revoke.message": "Revoke “{label}”? The phone will be disconnected immediately and must be paired again.",
+  "delete.message": "Delete source “{label}”? Scenes using it will lose this reference.",
+  "rename.title": "Rename source", "rename.label": "New name",
+  "source.title": "Declared source", "source.intro": "Declare a camera handled by the video engine (OBS) so scenes can reference it.", "source.label": "Name", "source.kind": "Type", "source.device": "Device / input", "source.url": "Address (rtsp://, http://)", "source.username": "Username", "source.password": "Password (kept in the vault)", "source.passwordKept": "Password stored (leave empty to keep)", "source.path": "File path", "source.notes": "Notes",
+  "obs.hint": "In OBS: Browser source, 1920×1080, pasted URL. On first load, use “Interact” to sign in if needed.",
+  "ice.title": "ICE servers (STUN/TURN)", "ice.intro": "By default no server: connections stay on the local network. Add STUN/TURN only if the Wi-Fi isolates clients (AP isolation) or for a relay. The TURN secret is stored in the vault and never shown again.",
+  "ice.urls": "URLs (stun:…, turn:…) separated by commas", "ice.username": "Username", "ice.credential": "Secret", "ice.hasCredential": "Secret stored", "ice.noCredential": "No secret", "ice.add": "Add a server", "ice.remove": "Remove", "ice.save": "Save ICE servers", "ice.saved": "ICE servers saved.",
+  "feed.lost": "Signal lost — reconnecting…", "feed.waiting": "Waiting for the phone…", "feed.connecting": "Connecting…", "feed.ended": "Source revoked or deleted", "feed.auth": "Sign in required to receive this feed", "feed.login": "Sign in", "feed.unknown": "Unknown source",
+  "panel.title": "Cameras", "panel.open": "Open the Cameras view", "panel.pending": "{n} pending request(s)"
+}

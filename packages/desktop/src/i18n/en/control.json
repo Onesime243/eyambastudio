@@ -1,0 +1,5 @@
+{
+  "sources": "Sources", "pgmPvw": "Preview / Program (video engine)", "projectionIndependent": "Hall projection (independent)", "destinations": "Destinations", "recording": "Recording",
+  "shortcuts": "Shortcuts: F1–F8 scenes · T take · R recording · Space GO projection",
+  "multiview.title": "Camera multiview", "multiview.none": "No paired camera.", "multiview.count": "{n} online of {total}", "multiview.start": "Show mosaic", "multiview.stop": "Stop mosaic", "multiview.limited": "Mosaic limited to {max} feeds to spare the CPU."
+}

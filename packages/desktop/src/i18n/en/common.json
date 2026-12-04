@@ -1,0 +1,16 @@
+{
+  "appName": "Eyambastudio",
+  "nav.home": "Home", "nav.services": "Services", "nav.bible": "Bible", "nav.songs": "Songs", "nav.media": "Media", "nav.cameras": "Cameras",
+  "nav.control": "Control room", "nav.broadcast": "Streaming", "nav.recordings": "Recordings", "nav.settings": "Settings",
+  "status.connected": "Connected", "status.connecting": "Connecting…", "status.disconnected": "Disconnected from local service",
+  "status.engine": "Engine", "status.recording": "REC", "status.live": "LIVE", "status.rehearsal": "REHEARSAL", "status.simulated": "SIMULATED", "status.devMode": "Developer mode",
+  "action.save": "Save", "action.cancel": "Cancel", "action.delete": "Delete", "action.confirm": "Confirm", "action.close": "Close", "action.add": "Add", "action.edit": "Edit", "action.import": "Import", "action.search": "Search", "action.refresh": "Refresh", "action.logout": "Sign out", "action.back": "Back",
+  "confirm.title": "Confirmation required", "confirm.irreversible": "This action cannot be undone.",
+  "error.generic": "Something went wrong.", "error.forbidden": "You do not have the required permission.", "loading": "Loading…", "empty": "Nothing to show.",
+  "login.title": "Sign in to the control room", "login.username": "Username", "login.password": "Password", "login.submit": "Sign in", "login.hint": "Local accounts, created by an administrator.",
+  "setup.title": "First-time setup", "setup.intro": "Welcome. Create the church and the first administrator account. No online account is required.",
+  "setup.churchName": "Church name", "setup.locale": "Interface language", "setup.timezone": "Time zone", "setup.adminUser": "Administrator username", "setup.adminName": "Display name", "setup.adminPassword": "Password (10 characters minimum)", "setup.submit": "Create and start",
+  "home.welcome": "Welcome, {name}", "home.quick": "Quick access", "home.nextService": "Next service", "home.checklist": "Before the service", "home.check.displays": "Displays assigned", "home.check.engine": "Video engine connected", "home.check.cameras": "Cameras online", "home.check.destinations": "Destinations ready", "home.check.disk": "Disk space",
+  "role.admin": "Administrator", "role.projection": "Projection operator", "role.video": "Video director", "role.audio": "Audio operator", "role.observer": "Observer",
+  "mode.rehearsal": "Rehearsal mode (no publishing)", "mode.rehearsal.on": "Rehearsal active: destinations do not publish."
+}

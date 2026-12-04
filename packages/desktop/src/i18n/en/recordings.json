@@ -1,0 +1,16 @@
+{
+  "idle": "Ready", "start": "REC", "stop": "Stop", "started": "Recording started.", "stopped": "Recording stopped.",
+  "confirmStart": "Start local recording now? The file will be named Culte_YYYY-MM-DD_HHMM.mkv.", "confirmStop": "Stop the current recording? The file will be closed, then converted to MP4 if FFmpeg is available.",
+  "chapter": "Chapter", "chapters": "Chapters", "chapterPlaceholder": "Quick chapter (e.g. Sermon)…", "chapterAdded": "Chapter added.",
+  "diskFree": "Disk space", "diskWarning": "Less than 20 GB free ({gb} GB): plan to free space.", "diskBlocked": "Not enough space ({gb} GB free, 2 GB minimum): recording refused.",
+  "ffmpegMissingShort": "FFmpeg missing: files stay in MKV (playable with VLC).", "ffmpegMissing": "FFmpeg not found: MKV → MP4 remux unavailable. Install FFmpeg or set its path.", "ffmpegFound": "FFmpeg found: {path} (version {version}).", "ffmpegDetected": "FFmpeg detected.",
+  "list": "Recordings", "empty": "No recording yet.",
+  "col.date": "Date", "col.file": "File", "col.status": "Status", "col.duration": "Duration", "col.size": "Size",
+  "status.recording": "Recording", "status.stopped": "Stopped", "status.remuxing": "Converting to MP4", "status.done": "Done", "status.error": "Error",
+  "action.folder": "Folder", "action.log": "Log", "action.remux": "Remux MP4", "action.csv": "Export CSV", "action.detectFfmpeg": "Detect FFmpeg",
+  "remuxStarted": "Conversion started (the MKV is kept).", "confirmDelete": "Permanently delete this recording and its files? {file}", "deleted": "Recording deleted.",
+  "log.time": "Time", "log.kind": "Type", "log.label": "Label", "log.scene": "Scene", "log.empty": "No scene change or chapter during this recording.",
+  "settings.title": "Recording settings", "settings.directory": "Folder", "settings.format": "Container", "settings.formatHint": "MKV survives power cuts; converted to MP4 after stop when FFmpeg is present.", "settings.quality": "Quality", "settings.remux": "Convert to MP4 after stop (stream copy, no re-encoding)", "settings.ffmpegPath": "FFmpeg path (optional)",
+  "settings.naming": "File names: Culte_YYYY-MM-DD_HHMM.mkv. Nothing is deleted automatically.",
+  "quality.high": "High (recommended)", "quality.medium": "Medium", "quality.low": "Low"
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Caméras et smartphones",
+  "addPhone": "Ajouter un smartphone", "addSource": "Ajouter une source", "previews": "Aperçus", "previewsOn": "Aperçus actifs", "previewsOff": "Aperçus en pause",
+  "pair.title": "Appairer un smartphone", "pair.intro": "Sur le téléphone, scannez ce QR ou ouvrez l’adresse ci-dessous et saisissez le code. Le code est valable 10 minutes.",
+  "pair.code": "Code", "pair.url": "Adresse", "pair.copyUrl": "Copier l’adresse", "pair.copied": "Copié dans le presse-papiers.", "pair.expires": "Expire à {time}",
+  "pair.tips": "Conseils réseau", "pair.tip1": "Téléphone et régie sur le même Wi-Fi (idéalement un réseau dédié 5 GHz), régie en Ethernet.", "pair.tip2": "Avertissement de certificat sur le téléphone : acceptez une fois, ou installez l’AC locale (Paramètres › Réseau).", "pair.tip3": "Gardez l’écran du téléphone allumé et la page au premier plan pendant tout le culte.",
+  "pair.generating": "Génération du QR…", "pair.failed": "Impossible de créer la session d’appairage.", "pair.cancel": "Annuler la demande", "pair.waiting": "En attente du téléphone…", "pair.claimed": "Téléphone connecté : approuvez-le ci-dessous.",
+  "pending.title": "Demandes en attente", "pending.empty": "Aucune demande en attente.", "pending.label": "Nom de la caméra", "pending.approve": "Approuver", "pending.reject": "Refuser", "pending.device": "Appareil", "pending.waitingPhone": "QR affiché, en attente du téléphone", "pending.code": "code {code}",
+  "sources.title": "Sources", "sources.empty": "Aucune source. Ajoutez un smartphone ou déclarez une caméra USB, HDMI, IP, un écran ou un fichier.",
+  "status.offline": "Hors ligne", "status.connecting": "Connexion…", "status.online": "En ligne", "status.degraded": "Signal faible", "status.revoked": "Révoqué",
+  "kind.phone": "Smartphone", "kind.usb": "Caméra USB", "kind.capture": "Capture HDMI/SDI", "kind.ip": "Caméra IP", "kind.screen": "Écran", "kind.file": "Fichier",
+  "stat.resolution": "Résolution", "stat.bitrate": "Débit", "stat.latency": "Latence", "stat.battery": "Batterie", "stat.lost": "Paquets perdus", "stat.lens": "Objectif", "stat.lastSeen": "Vu",
+  "action.revoke": "Révoquer", "action.rename": "Renommer", "action.copyObs": "Copier l’URL OBS", "action.delete": "Supprimer", "action.edit": "Modifier", "action.openFeed": "Ouvrir le flux",
+  "revoke.message": "Révoquer « {label} » ? Le téléphone sera déconnecté immédiatement et devra être appairé de nouveau.",
+  "delete.message": "Supprimer la source « {label} » ? Les scènes qui l’utilisent perdront cette référence.",
+  "rename.title": "Renommer la source", "rename.label": "Nouveau nom",
+  "source.title": "Source déclarative", "source.intro": "Déclarez ici une caméra gérée par le moteur vidéo (OBS) pour la référencer dans les scènes.", "source.label": "Nom", "source.kind": "Type", "source.device": "Périphérique / entrée", "source.url": "Adresse (rtsp://, http://)", "source.username": "Identifiant", "source.password": "Mot de passe (conservé dans le coffre)", "source.passwordKept": "Mot de passe enregistré (laisser vide pour conserver)", "source.path": "Chemin du fichier", "source.notes": "Notes",
+  "obs.hint": "Dans OBS : Source navigateur, 1920×1080, URL copiée. Au premier chargement, « Interagir » pour se connecter si nécessaire.",
+  "ice.title": "Serveurs ICE (STUN/TURN)", "ice.intro": "Par défaut, aucun serveur : les connexions restent sur le réseau local. Ajoutez un STUN/TURN uniquement si le Wi-Fi isole les clients (isolation AP) ou pour un relais. Le secret TURN est conservé dans le coffre et jamais réaffiché.",
+  "ice.urls": "URL (stun:…, turn:…) séparées par des virgules", "ice.username": "Identifiant", "ice.credential": "Secret", "ice.hasCredential": "Secret enregistré", "ice.noCredential": "Pas de secret", "ice.add": "Ajouter un serveur", "ice.remove": "Retirer", "ice.save": "Enregistrer les serveurs ICE", "ice.saved": "Serveurs ICE enregistrés.",
+  "feed.lost": "Signal perdu — reconnexion…", "feed.waiting": "En attente du téléphone…", "feed.connecting": "Connexion…", "feed.ended": "Source révoquée ou supprimée", "feed.auth": "Connexion requise pour recevoir ce flux", "feed.login": "Se connecter", "feed.unknown": "Source inconnue",
+  "panel.title": "Caméras", "panel.open": "Ouvrir la vue Caméras", "panel.pending": "{n} demande(s) en attente"
+}

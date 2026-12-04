@@ -1,0 +1,59 @@
+{
+  "title": "Diffusion / multidiffusion",
+  "intro": "OBS envoie un seul flux programme à l'ingest local ; chaque destination est relayée séparément par FFmpeg.",
+
+  "state.unconfigured": "Non configurée", "state.ready": "Prête", "state.connecting": "Connexion…", "state.sending": "Envoi de données (publication non confirmée)",
+  "state.sending.rehearsal": "Répétition : aucune publication", "state.live_confirmed": "EN DIRECT (confirmé par la plateforme)", "state.error": "Erreur", "state.reconnecting": "Reconnexion…", "state.stopped": "Arrêtée",
+  "state.viewersLost": "Les spectateurs de cette destination ne reçoivent plus le flux.",
+
+  "platform.youtube": "YouTube Live", "platform.facebook": "Facebook Live", "platform.tiktok": "TikTok LIVE", "platform.instagram": "Instagram Live", "platform.custom": "RTMP/RTMPS personnalisé",
+  "orientation.landscape": "Paysage 16:9", "orientation.portrait": "Portrait 9:16",
+
+  "ingest.title": "Ingest OBS (flux programme)", "ingest.server": "Serveur (OBS → Paramètres → Flux → Service « Personnalisé »)", "ingest.key": "Clé de flux OBS",
+  "ingest.show": "Afficher la clé", "ingest.hide": "Masquer", "ingest.copy": "Copier", "ingest.copied": "Copié dans le presse-papiers.", "ingest.rotate": "Régénérer la clé", "ingest.rotate.confirm": "Régénérer la clé d'ingest ? OBS devra être reconfiguré avec la nouvelle clé.",
+  "ingest.publishing": "OBS envoie le flux programme", "ingest.notPublishing": "OBS n'envoie pas de flux", "ingest.listening": "Ingest en écoute", "ingest.down": "Ingest indisponible", "ingest.disabled": "Ingest désactivé (port 0)",
+  "ingest.publisher": "{width}×{height} à {fps} ips depuis {ip}",
+  "ingest.keyHint": "La clé n'est jamais affichée automatiquement ni journalisée. Elle ne sert qu'à configurer OBS sur ce poste.",
+
+  "ffmpeg.title": "FFmpeg", "ffmpeg.ok": "FFmpeg détecté", "ffmpeg.missing": "FFmpeg introuvable", "ffmpeg.detect": "Détecter à nouveau",
+  "ffmpeg.install": "Installez FFmpeg (macOS : brew install ffmpeg ; Windows : ffmpeg.org, dossier dans le PATH ; Linux : apt install ffmpeg) ou indiquez son chemin dans Paramètres → tools.ffmpegPath.",
+  "ffmpeg.encoders": "Encodeurs H.264 : {list}", "ffmpeg.portraitEncoder": "Encodeur portrait : {enc}",
+  "relay.mode.ffmpeg": "Relais FFmpeg (réel)", "relay.mode.simulated": "Relais SIMULÉ (mode développeur) : aucune donnée réelle n'est envoyée", "relay.mode.unavailable": "Diffusion impossible : FFmpeg absent",
+
+  "uplink.title": "Débit montant estimé", "uplink.value": "≈ {mbps} Mbit/s ({count} destination(s), hors marge)",
+  "uplink.warn": "Débit élevé : prévoyez au moins ×1,5 de marge sur la connexion montante, ou utilisez un relais distant (un seul envoi depuis l'église, redistribution dans le nuage).",
+  "uplink.hint": "Somme des débits vidéo + audio des destinations actives.",
+
+  "rehearsal.label": "Mode répétition (aucune publication)", "rehearsal.on": "RÉPÉTITION : les relais tournent vers un puits nul, rien n'est envoyé aux plateformes.",
+  "rehearsal.off": "Mode réel : les destinations activées publieront sur les plateformes.",
+
+  "action.start": "Démarrer la diffusion", "action.startRehearsal": "Démarrer la répétition", "action.stopAll": "Tout arrêter", "action.startOne": "Démarrer", "action.stopOne": "Arrêter",
+  "action.add": "Ajouter une destination", "action.edit": "Modifier", "action.delete": "Supprimer", "action.replaceKey": "Remplacer la clé", "action.clearKey": "Effacer la clé", "action.simulateFailure": "Simuler une panne (SIMULÉ)",
+  "action.report": "Rapport", "action.reportCsv": "CSV",
+
+  "confirm.start": "Démarrer la diffusion RÉELLE vers : {list} ?", "confirm.startRehearsal": "Démarrer une répétition (aucune publication) avec : {list} ?",
+  "confirm.stopAll": "Arrêter toutes les destinations ? Les spectateurs ne recevront plus le flux.",
+  "confirm.startOne": "Démarrer la destination « {label} » ({mode}) ?", "confirm.stopOne": "Arrêter « {label} » ? Ses spectateurs ne recevront plus le flux.",
+  "confirm.delete": "Supprimer la destination « {label} » et sa clé ?", "confirm.real": "réel : publication sur la plateforme", "confirm.rehearsal": "répétition : aucune publication",
+  "confirm.noDestination": "Aucune destination activée et configurée.",
+
+  "card.profile": "{w}×{h} à {fps} ips, {v} kbit/s vidéo + {a} kbit/s audio ({codec}/{acodec})",
+  "card.noKey": "Clé de flux manquante", "card.noUrl": "URL RTMP manquante", "card.disabled": "Désactivée",
+  "stats.bitrate": "Débit", "stats.dropped": "Images perdues", "stats.duration": "Durée", "stats.reconnects": "Reconnexions", "stats.lastError": "Dernière erreur",
+  "sending.count": "{n} destination(s) en envoi",
+
+  "form.add": "Nouvelle destination", "form.edit": "Modifier la destination", "form.label": "Nom", "form.platform": "Plateforme", "form.orientation": "Orientation",
+  "form.rtmpUrl": "URL du serveur RTMP/RTMPS", "form.rtmpUrl.hint": "rtmp:// ou rtmps:// uniquement (http refusé). Valeur fournie par la plateforme.",
+  "form.key": "Clé de flux", "form.key.hint": "Saisie sécurisée : stockée chiffrée dans le coffre, jamais réaffichée.", "form.key.set": "Une clé est enregistrée (jamais réaffichée).", "form.key.replace": "Nouvelle clé (laisser vide pour conserver)",
+  "form.enabled": "Destination activée", "form.profile": "Profil d'encodage", "form.width": "Largeur", "form.height": "Hauteur", "form.fps": "Images/s", "form.videoKbps": "Vidéo (kbit/s)", "form.audioKbps": "Audio (kbit/s)",
+  "form.portraitOffset": "Décalage horizontal du recadrage portrait (px, 0 = centré)", "form.portraitOffset.hint": "Recadrage centré au ratio 9:16 puis mise à l'échelle : jamais d'étirement.",
+  "form.platformNote": "Où trouver l'URL et la clé",
+  "form.save": "Enregistrer", "form.saved": "Destination enregistrée.",
+
+  "history.title": "Historique des sessions", "history.empty": "Aucune session de diffusion.", "history.started": "Début", "history.ended": "Fin", "history.mode": "Mode", "history.destinations": "Destinations", "history.inProgress": "en cours",
+  "history.rehearsal": "Répétition", "history.real": "Réel", "history.run": "{label} : {state}, {reconnects} reconnexion(s)",
+
+  "panel.title": "Destinations", "panel.open": "Ouvrir la diffusion", "panel.none": "Aucune destination configurée.",
+  "notice.keysNever": "Les clés de flux ne sont jamais affichées, journalisées ni exportées.",
+  "notice.noOauth": "Aucune automatisation d'interface web ni OAuth : saisissez l'URL et la clé fournies par la plateforme (voir docs/diffusion_plateformes.md)."
+}

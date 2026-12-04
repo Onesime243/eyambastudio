@@ -1,0 +1,59 @@
+{
+  "title": "Streaming / multistreaming",
+  "intro": "OBS sends a single program feed to the local ingest; each destination is relayed separately by FFmpeg.",
+
+  "state.unconfigured": "Not configured", "state.ready": "Ready", "state.connecting": "Connecting…", "state.sending": "Sending data (publication not confirmed)",
+  "state.sending.rehearsal": "Rehearsal: nothing is published", "state.live_confirmed": "LIVE (confirmed by the platform)", "state.error": "Error", "state.reconnecting": "Reconnecting…", "state.stopped": "Stopped",
+  "state.viewersLost": "Viewers of this destination are no longer receiving the stream.",
+
+  "platform.youtube": "YouTube Live", "platform.facebook": "Facebook Live", "platform.tiktok": "TikTok LIVE", "platform.instagram": "Instagram Live", "platform.custom": "Custom RTMP/RTMPS",
+  "orientation.landscape": "Landscape 16:9", "orientation.portrait": "Portrait 9:16",
+
+  "ingest.title": "OBS ingest (program feed)", "ingest.server": "Server (OBS → Settings → Stream → Service “Custom”)", "ingest.key": "OBS stream key",
+  "ingest.show": "Show key", "ingest.hide": "Hide", "ingest.copy": "Copy", "ingest.copied": "Copied to clipboard.", "ingest.rotate": "Regenerate key", "ingest.rotate.confirm": "Regenerate the ingest key? OBS will need the new key.",
+  "ingest.publishing": "OBS is sending the program feed", "ingest.notPublishing": "OBS is not sending", "ingest.listening": "Ingest listening", "ingest.down": "Ingest unavailable", "ingest.disabled": "Ingest disabled (port 0)",
+  "ingest.publisher": "{width}×{height} at {fps} fps from {ip}",
+  "ingest.keyHint": "The key is never shown automatically nor logged. It is only used to configure OBS on this computer.",
+
+  "ffmpeg.title": "FFmpeg", "ffmpeg.ok": "FFmpeg detected", "ffmpeg.missing": "FFmpeg not found", "ffmpeg.detect": "Detect again",
+  "ffmpeg.install": "Install FFmpeg (macOS: brew install ffmpeg; Windows: ffmpeg.org, folder in PATH; Linux: apt install ffmpeg) or set its path in Settings → tools.ffmpegPath.",
+  "ffmpeg.encoders": "H.264 encoders: {list}", "ffmpeg.portraitEncoder": "Portrait encoder: {enc}",
+  "relay.mode.ffmpeg": "FFmpeg relay (real)", "relay.mode.simulated": "SIMULATED relay (developer mode): no real data is sent", "relay.mode.unavailable": "Streaming impossible: FFmpeg missing",
+
+  "uplink.title": "Estimated upload bandwidth", "uplink.value": "≈ {mbps} Mbit/s ({count} destination(s), no margin)",
+  "uplink.warn": "High bandwidth: plan at least ×1.5 headroom on the upload link, or use a remote relay (one upload from the church, redistribution in the cloud).",
+  "uplink.hint": "Sum of video + audio bitrates of active destinations.",
+
+  "rehearsal.label": "Rehearsal mode (no publication)", "rehearsal.on": "REHEARSAL: relays run to a null sink, nothing is sent to platforms.",
+  "rehearsal.off": "Real mode: enabled destinations will publish on the platforms.",
+
+  "action.start": "Start streaming", "action.startRehearsal": "Start rehearsal", "action.stopAll": "Stop all", "action.startOne": "Start", "action.stopOne": "Stop",
+  "action.add": "Add destination", "action.edit": "Edit", "action.delete": "Delete", "action.replaceKey": "Replace key", "action.clearKey": "Clear key", "action.simulateFailure": "Simulate failure (SIMULATED)",
+  "action.report": "Report", "action.reportCsv": "CSV",
+
+  "confirm.start": "Start REAL streaming to: {list}?", "confirm.startRehearsal": "Start a rehearsal (no publication) with: {list}?",
+  "confirm.stopAll": "Stop all destinations? Viewers will no longer receive the stream.",
+  "confirm.startOne": "Start destination “{label}” ({mode})?", "confirm.stopOne": "Stop “{label}”? Its viewers will no longer receive the stream.",
+  "confirm.delete": "Delete destination “{label}” and its key?", "confirm.real": "real: publishing on the platform", "confirm.rehearsal": "rehearsal: no publication",
+  "confirm.noDestination": "No enabled and configured destination.",
+
+  "card.profile": "{w}×{h} at {fps} fps, {v} kbit/s video + {a} kbit/s audio ({codec}/{acodec})",
+  "card.noKey": "Stream key missing", "card.noUrl": "RTMP URL missing", "card.disabled": "Disabled",
+  "stats.bitrate": "Bitrate", "stats.dropped": "Dropped frames", "stats.duration": "Duration", "stats.reconnects": "Reconnects", "stats.lastError": "Last error",
+  "sending.count": "{n} destination(s) sending",
+
+  "form.add": "New destination", "form.edit": "Edit destination", "form.label": "Name", "form.platform": "Platform", "form.orientation": "Orientation",
+  "form.rtmpUrl": "RTMP/RTMPS server URL", "form.rtmpUrl.hint": "rtmp:// or rtmps:// only (http refused). Value given by the platform.",
+  "form.key": "Stream key", "form.key.hint": "Secure entry: stored encrypted in the vault, never shown again.", "form.key.set": "A key is stored (never shown again).", "form.key.replace": "New key (leave empty to keep)",
+  "form.enabled": "Destination enabled", "form.profile": "Encoding profile", "form.width": "Width", "form.height": "Height", "form.fps": "Frames/s", "form.videoKbps": "Video (kbit/s)", "form.audioKbps": "Audio (kbit/s)",
+  "form.portraitOffset": "Horizontal offset of the portrait crop (px, 0 = centered)", "form.portraitOffset.hint": "Centered 9:16 crop then scaling: never stretched.",
+  "form.platformNote": "Where to find the URL and key",
+  "form.save": "Save", "form.saved": "Destination saved.",
+
+  "history.title": "Session history", "history.empty": "No streaming session.", "history.started": "Start", "history.ended": "End", "history.mode": "Mode", "history.destinations": "Destinations", "history.inProgress": "in progress",
+  "history.rehearsal": "Rehearsal", "history.real": "Real", "history.run": "{label}: {state}, {reconnects} reconnect(s)",
+
+  "panel.title": "Destinations", "panel.open": "Open streaming", "panel.none": "No destination configured.",
+  "notice.keysNever": "Stream keys are never displayed, logged nor exported.",
+  "notice.noOauth": "No web UI automation nor OAuth: enter the URL and key provided by the platform (see docs/diffusion_plateformes.md)."
+}

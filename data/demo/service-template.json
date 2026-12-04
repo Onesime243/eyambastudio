@@ -1,0 +1,17 @@
+{
+  "name": "Culte du dimanche (modèle démo)",
+  "items": [
+    { "type": "countdown", "title": "Compte à rebours avant le culte", "durationSec": 600, "payload": {} },
+    { "type": "logo", "title": "Logo de l'église", "durationSec": 60, "payload": {} },
+    { "type": "announcement", "title": "Bienvenue", "durationSec": 120, "payload": { "body": "Bienvenue à ce culte.\nMerci de mettre vos téléphones en silencieux." } },
+    { "type": "song", "title": "Chant d'ouverture", "durationSec": 300, "payload": { "songTitle": "Lumière sur nos chemins" } },
+    { "type": "song", "title": "Chant de louange", "durationSec": 300, "payload": { "songTitle": "Tokumisa Nkolo", "bilingual": true } },
+    { "type": "verse", "title": "Lecture biblique", "durationSec": 180, "payload": { "ref": "Psaume 100", "editionId": "" } },
+    { "type": "freetext", "title": "Prière", "durationSec": 300, "payload": { "text": "Temps de prière" } },
+    { "type": "song", "title": "Chant avant le message", "durationSec": 300, "payload": { "songTitle": "Matin de grâce" } },
+    { "type": "freetext", "title": "Message", "durationSec": 1800, "payload": { "text": "Message" }, "notes": "Afficher les versets à la demande du prédicateur." },
+    { "type": "media", "title": "Fond visuel (annonces)", "durationSec": 120, "payload": { "mediaFilename": "fond-demo.png" } },
+    { "type": "song", "title": "Chant de clôture", "durationSec": 300, "payload": { "songTitle": "Gather at the Table" } },
+    { "type": "blank", "title": "Noir final", "durationSec": 10, "payload": {} }
+  ]
+}

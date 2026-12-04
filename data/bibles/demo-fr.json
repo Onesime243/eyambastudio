@@ -1,0 +1,551 @@
+{
+ "_comment": "Édition de DÉMONSTRATION : texte entièrement fictif, non biblique, destiné à tester la mise en page, la recherche et la comparaison. Ne jamais projeter en culte.",
+ "edition": {
+  "id": "demo-fr",
+  "title": "Démonstration (texte non biblique)",
+  "abbreviation": "DÉMO",
+  "language": "fr",
+  "variant": "Démonstration",
+  "canon": "protestant",
+  "source": "Eyambastudio — données de démonstration (data/bibles/demo-fr.json)",
+  "license": "Texte original fictif, AGPL-3.0-only comme le reste du projet",
+  "attribution": "Texte de démonstration Eyambastudio (non biblique)",
+  "projectionAllowed": true,
+  "broadcastAllowed": true,
+  "offlineAllowed": true,
+  "notes": "Édition fictive : les « versets » décrivent leur propre fonction de test. Elle ne doit pas être utilisée en culte."
+ },
+ "books": [
+  {
+   "id": "Gen",
+   "name": "Genèse",
+   "shortName": "Gn"
+  },
+  {
+   "id": "Ps",
+   "name": "Psaumes",
+   "shortName": "Ps"
+  },
+  {
+   "id": "Matt",
+   "name": "Matthieu",
+   "shortName": "Mt"
+  },
+  {
+   "id": "John",
+   "name": "Jean",
+   "shortName": "Jn"
+  },
+  {
+   "id": "Rom",
+   "name": "Romains",
+   "shortName": "Rm"
+  }
+ ],
+ "verses": [
+  {
+   "book": "Gen",
+   "chapter": 1,
+   "verse": 1,
+   "text": "Texte de démonstration, Genèse 1.1 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "Gen",
+   "chapter": 1,
+   "verse": 2,
+   "text": "Ligne fictive Genèse 1.2 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "Gen",
+   "chapter": 1,
+   "verse": 3,
+   "text": "Verset de démonstration Genèse 1.3 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "Gen",
+   "chapter": 1,
+   "verse": 4,
+   "text": "Exemple Genèse 1.4 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "Gen",
+   "chapter": 1,
+   "verse": 5,
+   "text": "Texte de démonstration, Genèse 1.5 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "Gen",
+   "chapter": 1,
+   "verse": 6,
+   "text": "Ligne fictive Genèse 1.6 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "Gen",
+   "chapter": 1,
+   "verse": 7,
+   "text": "Verset de démonstration Genèse 1.7 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "Gen",
+   "chapter": 1,
+   "verse": 8,
+   "text": "Exemple Genèse 1.8 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "Gen",
+   "chapter": 1,
+   "verse": 9,
+   "text": "Texte de démonstration, Genèse 1.9 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "Gen",
+   "chapter": 1,
+   "verse": 10,
+   "text": "Ligne fictive Genèse 1.10 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "Ps",
+   "chapter": 1,
+   "verse": 1,
+   "text": "Verset de démonstration Psaumes 1.1 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "Ps",
+   "chapter": 1,
+   "verse": 2,
+   "text": "Exemple Psaumes 1.2 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "Ps",
+   "chapter": 1,
+   "verse": 3,
+   "text": "Texte de démonstration, Psaumes 1.3 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "Ps",
+   "chapter": 1,
+   "verse": 4,
+   "text": "Ligne fictive Psaumes 1.4 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "Ps",
+   "chapter": 1,
+   "verse": 5,
+   "text": "Verset de démonstration Psaumes 1.5 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "Ps",
+   "chapter": 1,
+   "verse": 6,
+   "text": "Exemple Psaumes 1.6 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "Ps",
+   "chapter": 23,
+   "verse": 1,
+   "text": "Texte de démonstration, Psaumes 23.1 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "Ps",
+   "chapter": 23,
+   "verse": 2,
+   "text": "Ligne fictive Psaumes 23.2 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "Ps",
+   "chapter": 23,
+   "verse": 3,
+   "text": "Verset de démonstration Psaumes 23.3 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "Ps",
+   "chapter": 23,
+   "verse": 4,
+   "text": "Exemple Psaumes 23.4 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "Ps",
+   "chapter": 23,
+   "verse": 5,
+   "text": "Texte de démonstration, Psaumes 23.5 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "Ps",
+   "chapter": 23,
+   "verse": 6,
+   "text": "Ligne fictive Psaumes 23.6 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 1,
+   "text": "Verset de démonstration Matthieu 5.1 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 2,
+   "text": "Exemple Matthieu 5.2 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 3,
+   "text": "Texte de démonstration, Matthieu 5.3 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 4,
+   "text": "Ligne fictive Matthieu 5.4 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 5,
+   "text": "Verset de démonstration Matthieu 5.5 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 6,
+   "text": "Exemple Matthieu 5.6 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 7,
+   "text": "Texte de démonstration, Matthieu 5.7 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 8,
+   "text": "Ligne fictive Matthieu 5.8 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 9,
+   "text": "Verset de démonstration Matthieu 5.9 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 10,
+   "text": "Exemple Matthieu 5.10 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 11,
+   "text": "Texte de démonstration, Matthieu 5.11 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "Matt",
+   "chapter": 5,
+   "verse": 12,
+   "text": "Ligne fictive Matthieu 5.12 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 1,
+   "text": "Verset de démonstration Jean 1.1 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 2,
+   "text": "Exemple Jean 1.2 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 3,
+   "text": "Texte de démonstration, Jean 1.3 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 4,
+   "text": "Ligne fictive Jean 1.4 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 5,
+   "text": "Verset de démonstration Jean 1.5 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 6,
+   "text": "Exemple Jean 1.6 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 7,
+   "text": "Texte de démonstration, Jean 1.7 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 8,
+   "text": "Ligne fictive Jean 1.8 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 9,
+   "text": "Verset de démonstration Jean 1.9 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 10,
+   "text": "Exemple Jean 1.10 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 11,
+   "text": "Texte de démonstration, Jean 1.11 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 12,
+   "text": "Ligne fictive Jean 1.12 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 13,
+   "text": "Verset de démonstration Jean 1.13 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "John",
+   "chapter": 1,
+   "verse": 14,
+   "text": "Exemple Jean 1.14 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "John",
+   "chapter": 2,
+   "verse": 1,
+   "text": "Texte de démonstration, Jean 2.1 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "John",
+   "chapter": 2,
+   "verse": 2,
+   "text": "Ligne fictive Jean 2.2 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "John",
+   "chapter": 2,
+   "verse": 3,
+   "text": "Verset de démonstration Jean 2.3 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "John",
+   "chapter": 2,
+   "verse": 4,
+   "text": "Exemple Jean 2.4 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "John",
+   "chapter": 2,
+   "verse": 5,
+   "text": "Texte de démonstration, Jean 2.5 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 1,
+   "text": "Ligne fictive Jean 3.1 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 2,
+   "text": "Verset de démonstration Jean 3.2 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 3,
+   "text": "Exemple Jean 3.3 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 4,
+   "text": "Texte de démonstration, Jean 3.4 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 5,
+   "text": "Ligne fictive Jean 3.5 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 6,
+   "text": "Verset de démonstration Jean 3.6 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 7,
+   "text": "Exemple Jean 3.7 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 8,
+   "text": "Texte de démonstration, Jean 3.8 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 9,
+   "text": "Ligne fictive Jean 3.9 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 10,
+   "text": "Verset de démonstration Jean 3.10 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 11,
+   "text": "Exemple Jean 3.11 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 12,
+   "text": "Texte de démonstration, Jean 3.12 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 13,
+   "text": "Ligne fictive Jean 3.13 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 14,
+   "text": "Verset de démonstration Jean 3.14 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 15,
+   "text": "Exemple Jean 3.15 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 16,
+   "text": "Texte de démonstration, Jean 3.16 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 17,
+   "text": "Ligne fictive Jean 3.17 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 18,
+   "text": "Verset de démonstration Jean 3.18 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 19,
+   "text": "Exemple Jean 3.19 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 20,
+   "text": "Texte de démonstration, Jean 3.20 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "John",
+   "chapter": 3,
+   "verse": 21,
+   "text": "Ligne fictive Jean 3.21 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "Rom",
+   "chapter": 8,
+   "verse": 1,
+   "text": "Verset de démonstration Romains 8.1 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "Rom",
+   "chapter": 8,
+   "verse": 2,
+   "text": "Exemple Romains 8.2 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "Rom",
+   "chapter": 8,
+   "verse": 3,
+   "text": "Texte de démonstration, Romains 8.3 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "Rom",
+   "chapter": 8,
+   "verse": 4,
+   "text": "Ligne fictive Romains 8.4 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "Rom",
+   "chapter": 8,
+   "verse": 5,
+   "text": "Verset de démonstration Romains 8.5 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "Rom",
+   "chapter": 8,
+   "verse": 6,
+   "text": "Exemple Romains 8.6 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  },
+  {
+   "book": "Rom",
+   "chapter": 8,
+   "verse": 7,
+   "text": "Texte de démonstration, Romains 8.7 : ce contenu sert uniquement à tester la mise en page."
+  },
+  {
+   "book": "Rom",
+   "chapter": 8,
+   "verse": 8,
+   "text": "Ligne fictive Romains 8.8 : les mots « projection », « écran » et « lumière » servent à tester la recherche plein texte."
+  },
+  {
+   "book": "Rom",
+   "chapter": 8,
+   "verse": 9,
+   "text": "Verset de démonstration Romains 8.9 : aucun texte biblique réel, seulement un exemple pour vérifier l'affichage."
+  },
+  {
+   "book": "Rom",
+   "chapter": 8,
+   "verse": 10,
+   "text": "Exemple Romains 8.10 : ce verset fictif permet de contrôler la comparaison entre deux éditions."
+  }
+ ]
+}

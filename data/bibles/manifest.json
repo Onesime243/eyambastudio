@@ -1,0 +1,145 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04",
+  "_comment": "Manifeste des éditions bibliques connues d'Eyambastudio. Aucune édition n'est livrée avec l'application : chaque texte doit être importé localement après vérification des droits (voir docs/bible.md). Les champs projectionAllowed / broadcastAllowed / offlineAllowed valent 'unknown' tant qu'une vérification écrite (verifiedAt) n'a pas été faite. Les mentions d'éditeur et de source sont des pistes à confirmer, pas des faits établis.",
+  "editions": [
+    {
+      "id": "fr-lsg1910", "language": "fr", "variant": "Louis Segond 1910", "title": "Bible Louis Segond 1910", "abbreviation": "LSG", "canon": "protestant",
+      "source": "À vérifier : eBible.org (identifiant à confirmer), Digital Bible Library, ou fichier USFM/OSIS fourni par une société biblique.",
+      "license": "Domaine public historique (traduction publiée en 1910, traducteur décédé en 1885) — à confirmer selon le territoire et selon l'édition numérique utilisée (certaines éditions révisées ou mises en forme sont protégées).",
+      "attribution": "Bible Louis Segond 1910 — domaine public (à confirmer).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Candidat le plus simple pour le français. Vérifier que le fichier importé reproduit le texte de 1910 et non une révision protégée (ex. Segond 1978 « Colombe », Segond 21)."
+    },
+    {
+      "id": "fr-seg21", "language": "fr", "variant": "Segond 21", "title": "Bible Segond 21", "abbreviation": "S21", "canon": "protestant",
+      "source": "À vérifier : Société Biblique de Genève (éditeur), API.Bible (accès sous licence).",
+      "license": "Texte protégé (© Société Biblique de Genève, 2007) — licence d'utilisation en projection et en diffusion à obtenir auprès de l'éditeur.",
+      "attribution": "Segond 21 © Société Biblique de Genève — reproduit avec autorisation (à obtenir).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Aucun fichier n'est fourni. Demander à l'éditeur les conditions de projection en assemblée, de diffusion en ligne et de stockage hors ligne."
+    },
+    {
+      "id": "fr-nbs", "language": "fr", "variant": "Nouvelle Bible Segond", "title": "Nouvelle Bible Segond", "abbreviation": "NBS", "canon": "protestant",
+      "source": "À vérifier : Alliance biblique française – Bibli'O (éditeur), API.Bible.",
+      "license": "Texte protégé (© Société biblique française, 2002) — licence à obtenir.",
+      "attribution": "Nouvelle Bible Segond © Société biblique française – Bibli'O — reproduit avec autorisation (à obtenir).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Édition d'étude ; droits de projection et de diffusion à négocier avec l'éditeur."
+    },
+    {
+      "id": "fr-bds", "language": "fr", "variant": "Bible du Semeur", "title": "La Bible du Semeur", "abbreviation": "BDS", "canon": "protestant",
+      "source": "À vérifier : Biblica (titulaire des droits), Excelsis (éditeur en France), API.Bible.",
+      "license": "Texte protégé (© Biblica, éditions 1992, 2000, 2015) — conditions de citation et de projection publiées par Biblica, à vérifier pour l'usage visé.",
+      "attribution": "La Bible du Semeur © Biblica — reproduit avec autorisation (à obtenir).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Biblica publie des conditions d'usage pour ses traductions ; elles ne couvrent pas forcément le stockage hors ligne d'un texte complet. À vérifier."
+    },
+    {
+      "id": "fr-tob", "language": "fr", "variant": "Traduction œcuménique de la Bible", "title": "Traduction œcuménique de la Bible (TOB)", "abbreviation": "TOB", "canon": "catholic",
+      "source": "À vérifier : Société biblique française – Bibli'O et Éditions du Cerf (coéditeurs).",
+      "license": "Texte protégé (© 1975, 1988, 2010) — licence à obtenir auprès des coéditeurs.",
+      "attribution": "TOB © Bibli'O – Société biblique française et Éditions du Cerf — reproduit avec autorisation (à obtenir).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "TOB = Traduction œcuménique de la Bible (édition complète) ; ne pas confondre avec le livre de Tobie (identifiant de livre « Tob » dans le référentiel). Canon étendu (livres deutérocanoniques) : certaines références n'existeront pas dans les éditions protestantes (comparaison signalée « absent »)."
+    },
+    {
+      "id": "fr-bj", "language": "fr", "variant": "Bible de Jérusalem", "title": "La Bible de Jérusalem", "abbreviation": "BJ", "canon": "catholic",
+      "source": "À vérifier : Éditions du Cerf / École biblique et archéologique française de Jérusalem.",
+      "license": "Texte protégé (© Éditions du Cerf, 1973, 1998) — licence à obtenir.",
+      "attribution": "La Bible de Jérusalem © Éditions du Cerf — reproduit avec autorisation (à obtenir).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Plusieurs états du texte existent (1956, 1973, 1998) et une « Nouvelle Bible de Jérusalem » a été annoncée : clarifier avec l'éditeur quelle édition serait concédée et sous quel nom avant toute saisie dans ce manifeste."
+    },
+    {
+      "id": "fr-nfc", "language": "fr", "variant": "Nouvelle Français courant", "title": "La Bible — Nouvelle Français courant", "abbreviation": "NFC", "canon": "protestant",
+      "source": "À vérifier : Alliance biblique française – Bibli'O (éditeur), API.Bible.",
+      "license": "Texte protégé (© Alliance biblique française – Bibli'O, 2019) — licence à obtenir.",
+      "attribution": "Nouvelle Français courant © Alliance biblique française – Bibli'O — reproduit avec autorisation (à obtenir).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Existe avec ou sans livres deutérocanoniques : préciser le canon à l'import."
+    },
+
+    {
+      "id": "en-kjv", "language": "en", "variant": "King James Version", "title": "King James Version", "abbreviation": "KJV", "canon": "protestant",
+      "source": "À vérifier : eBible.org (fichiers USFM), Digital Bible Library, ou toute édition numérique explicitement libre.",
+      "license": "Domaine public historique (1611/1769) dans la plupart des territoires ; au Royaume-Uni le texte reste soumis à un privilège de la Couronne (Cambridge University Press). À confirmer pour le territoire d'utilisation.",
+      "attribution": "King James Version — public domain (à confirmer selon le territoire).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Candidat simple pour l'anglais. Vérifier que le fichier importé n'est pas une édition annotée ou modernisée protégée (ex. NKJV, KJ21)."
+    },
+    {
+      "id": "en-web", "language": "en", "variant": "World English Bible", "title": "World English Bible", "abbreviation": "WEB", "canon": "protestant",
+      "source": "eBible.org — téléchargement USFM (script data/bibles/fetch-web.mjs, exécution manuelle). L'identifiant exact du paquet (par ex. engwebp) et l'URL sont à confirmer sur ebible.org.",
+      "license": "Domaine public déclaré par eBible.org (« World English Bible » est une marque de eBible.org ; le nom ne doit pas être utilisé pour un texte modifié). À confirmer en lisant la notice copr.htm livrée dans l'archive.",
+      "attribution": "World English Bible (WEB) — public domain, eBible.org.",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "not_installed",
+      "notes": "Meilleur candidat libre pour l'anglais. Le script fetch-web.mjs affiche la notice de droits et demande une confirmation explicite avant de marquer les droits comme vérifiés."
+    },
+    {
+      "id": "en-niv", "language": "en", "variant": "New International Version", "title": "New International Version (2011)", "abbreviation": "NIV", "canon": "protestant",
+      "source": "À vérifier : Biblica (titulaire), Zondervan / Hodder & Stoughton (éditeurs), API.Bible.",
+      "license": "Texte protégé (© Biblica, 1973, 1978, 1984, 2011) — licence à obtenir ; les conditions de citation gratuite ne couvrent pas un texte complet hors ligne.",
+      "attribution": "NIV © Biblica, Inc. — used by permission (à obtenir).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Aucun fichier n'est fourni."
+    },
+    {
+      "id": "en-esv", "language": "en", "variant": "English Standard Version", "title": "English Standard Version", "abbreviation": "ESV", "canon": "protestant",
+      "source": "À vérifier : Crossway (éditeur), API ESV (api.esv.org) soumise à conditions.",
+      "license": "Texte protégé (© Crossway, 2001, 2016) — conditions d'usage publiées par Crossway, licence à vérifier pour projection, diffusion et stockage hors ligne.",
+      "attribution": "ESV © Crossway — used by permission (à obtenir).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Aucun fichier n'est fourni."
+    },
+    {
+      "id": "en-nkjv", "language": "en", "variant": "New King James Version", "title": "New King James Version", "abbreviation": "NKJV", "canon": "protestant",
+      "source": "À vérifier : Thomas Nelson / HarperCollins Christian Publishing, API.Bible.",
+      "license": "Texte protégé (© Thomas Nelson, 1982) — licence à obtenir.",
+      "attribution": "NKJV © Thomas Nelson — used by permission (à obtenir).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Ne pas confondre avec la KJV (domaine public) : la NKJV est une révision protégée."
+    },
+    {
+      "id": "en-nlt", "language": "en", "variant": "New Living Translation", "title": "New Living Translation", "abbreviation": "NLT", "canon": "protestant",
+      "source": "À vérifier : Tyndale House Publishers, API.Bible.",
+      "license": "Texte protégé (© Tyndale House Foundation, 1996, 2004, 2015) — licence à obtenir.",
+      "attribution": "NLT © Tyndale House Foundation — used by permission (à obtenir).",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Aucun fichier n'est fourni."
+    },
+
+    {
+      "id": "ln-bible", "language": "ln", "variant": "Lingala (édition à identifier)", "title": "Bible en lingala", "abbreviation": "LIN", "canon": "protestant",
+      "source": "À identifier : Alliance biblique de la RDC / Société biblique (éditeur local), Digital Bible Library, eBible.org. Aucune édition précise n'est présumée disponible.",
+      "license": "Inconnue tant que l'édition exacte (titre, année, éditeur) n'est pas identifiée.",
+      "attribution": "À compléter avec l'édition réelle.",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Plusieurs traductions en lingala existent (anciennes et récentes) avec des titulaires différents. Identifier l'édition avec la Société biblique avant tout import ; les noms de livres en lingala sont enregistrés automatiquement à l'import (\\toc USFM) pour la recherche par référence."
+    },
+    {
+      "id": "kg-bible", "language": "kg", "variant": "Kikongo", "title": "Bible en kikongo", "abbreviation": "KIK", "canon": "protestant",
+      "source": "À identifier : Société biblique / éditeur local, Digital Bible Library, eBible.org. Aucune édition précise n'est présumée disponible.",
+      "license": "Inconnue tant que l'édition exacte n'est pas identifiée.",
+      "attribution": "À compléter avec l'édition réelle.",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Variante kikongo (langue kongo, code ISO 639 kg). Distinguer des éditions en kituba (voir ktu-bible)."
+    },
+    {
+      "id": "ktu-bible", "language": "ktu", "variant": "Kituba — Kikongo ya Leta", "title": "Bible en kituba (Kikongo ya Leta)", "abbreviation": "KTU", "canon": "protestant",
+      "source": "À identifier : Société biblique / éditeur local, Digital Bible Library, eBible.org. Aucune édition précise n'est présumée disponible.",
+      "license": "Inconnue tant que l'édition exacte n'est pas identifiée.",
+      "attribution": "À compléter avec l'édition réelle.",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Variante Kituba / Kikongo ya Leta (code ISO 639-3 ktu pour la RDC ; mkw pour le Congo-Brazzaville). Ne pas confondre avec le kikongo (kg-bible)."
+    },
+    {
+      "id": "lua-bible", "language": "lua", "variant": "Tshiluba / Ciluba", "title": "Bible en tshiluba (ciluba)", "abbreviation": "LUA", "canon": "protestant",
+      "source": "À identifier : Société biblique / éditeur local, Digital Bible Library, eBible.org. Aucune édition précise n'est présumée disponible.",
+      "license": "Inconnue tant que l'édition exacte n'est pas identifiée.",
+      "attribution": "À compléter avec l'édition réelle.",
+      "projectionAllowed": "unknown", "broadcastAllowed": "unknown", "offlineAllowed": "unknown", "status": "to_verify",
+      "notes": "Code ISO 639-3 lua (Luba-Lulua). Identifier l'édition (ancienne traduction ou révision récente) et ses droits avant import."
+    }
+  ]
+}

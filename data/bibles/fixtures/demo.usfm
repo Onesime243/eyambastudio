@@ -1,0 +1,37 @@
+\id JHN Fichier de démonstration USFM (texte fictif, non biblique)
+\ide UTF-8
+\h Jean démo
+\toc1 Évangile de démonstration selon Jean
+\toc2 Jean démo
+\toc3 JnD
+\mt1 Jean (démonstration)
+\c 3
+\s1 Titre de section à ignorer
+\p
+\v 16 Texte de démonstration USFM, Jean 3.16 : ce contenu sert uniquement à tester l'analyseur.\f + \fr 3.16 \ft Note de bas de page à ignorer.\f*
+\v 17 Suite \w fictive|lemma="fictif"\w* du verset 17 avec un \nd mot\nd* conservé\x - \xo 3.17 \xt Référence croisée à ignorer\x*.
+\q1
+\v 18 Poésie fictive du verset 18,
+\q2 deuxième ligne du même verset 18.
+\p
+\v 19 Verset dix-neuf de démonstration.
+\v 19 Doublon du verset 19 (doit être ignoré).
+\v 20
+\c 4
+\p
+\v 1-2 Plage de versets fictive enregistrée sous le verset 1.
+\v 3 Verset \add ajouté\add* numéro trois.
+\id PSA Fichier de démonstration USFM
+\h Psaumes démo
+\toc3 PsD
+\c 23
+\d Suscription à ignorer
+\q1
+\v 1 Démonstration Psaume 23.1 : première ligne fictive,
+\q2 seconde ligne fictive du verset 1.
+\q1
+\v 2 Démonstration Psaume 23.2 : texte fictif pour la comparaison.
+\id XXA Livre inconnu à ignorer
+\c 1
+\p
+\v 1 Ce verset d'un livre inconnu doit être ignoré.

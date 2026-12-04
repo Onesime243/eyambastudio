@@ -1,0 +1,16 @@
+{
+  "idle": "Prêt", "start": "ENR", "stop": "Arrêter", "started": "Enregistrement démarré.", "stopped": "Enregistrement arrêté.",
+  "confirmStart": "Démarrer l'enregistrement local maintenant ? Le fichier sera nommé Culte_AAAA-MM-JJ_HHMM.mkv.", "confirmStop": "Arrêter l'enregistrement en cours ? Le fichier sera clôturé puis converti en MP4 si FFmpeg est disponible.",
+  "chapter": "Chapitre", "chapters": "Chapitres", "chapterPlaceholder": "Chapitre rapide (ex. Prédication)…", "chapterAdded": "Chapitre ajouté.",
+  "diskFree": "Espace disque", "diskWarning": "Moins de 20 Go libres ({gb} Go) : prévoyez de libérer de l'espace.", "diskBlocked": "Espace insuffisant ({gb} Go libres, 2 Go minimum) : enregistrement refusé.",
+  "ffmpegMissingShort": "FFmpeg absent : les fichiers restent en MKV (lisible par VLC).", "ffmpegMissing": "FFmpeg introuvable : remux MKV → MP4 indisponible. Installez FFmpeg ou indiquez son chemin.", "ffmpegFound": "FFmpeg détecté : {path} (version {version}).", "ffmpegDetected": "FFmpeg détecté.",
+  "list": "Enregistrements", "empty": "Aucun enregistrement pour l'instant.",
+  "col.date": "Date", "col.file": "Fichier", "col.status": "État", "col.duration": "Durée", "col.size": "Taille",
+  "status.recording": "En cours", "status.stopped": "Arrêté", "status.remuxing": "Conversion MP4", "status.done": "Terminé", "status.error": "Erreur",
+  "action.folder": "Dossier", "action.log": "Journal", "action.remux": "Remux MP4", "action.csv": "Exporter CSV", "action.detectFfmpeg": "Détecter FFmpeg",
+  "remuxStarted": "Conversion lancée (le MKV est conservé).", "confirmDelete": "Supprimer définitivement cet enregistrement et ses fichiers ? {file}", "deleted": "Enregistrement supprimé.",
+  "log.time": "Heure", "log.kind": "Type", "log.label": "Libellé", "log.scene": "Scène", "log.empty": "Aucun changement de scène ni chapitre pendant cet enregistrement.",
+  "settings.title": "Réglages d'enregistrement", "settings.directory": "Dossier", "settings.format": "Conteneur", "settings.formatHint": "MKV : résiste aux coupures de courant ; converti en MP4 après l'arrêt si FFmpeg est présent.", "settings.quality": "Qualité", "settings.remux": "Convertir en MP4 après l'arrêt (copie sans ré-encodage)", "settings.ffmpegPath": "Chemin de FFmpeg (facultatif)",
+  "settings.naming": "Nom des fichiers : Culte_AAAA-MM-JJ_HHMM.mkv. Aucun fichier n'est supprimé automatiquement.",
+  "quality.high": "Haute (recommandée)", "quality.medium": "Moyenne", "quality.low": "Basse"
+}

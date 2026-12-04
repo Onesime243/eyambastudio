@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osis xmlns="http://www.bibletechnologies.net/2003/OSIS/namespace">
+  <osisText osisIDWork="DEMOOSIS" xml:lang="fr">
+    <header>
+      <work osisWork="DEMOOSIS">
+        <title>Démonstration OSIS (texte fictif)</title>
+        <rights>Texte fictif de démonstration, non biblique.</rights>
+      </work>
+    </header>
+    <div type="book" osisID="John">
+      <title type="main">Jean démo OSIS</title>
+      <chapter osisID="John.3">
+        <title type="chapter">Chapitre 3 (titre à ignorer)</title>
+        <verse osisID="John.3.16">Texte de démonstration OSIS, Jean 3.16 : contenu fictif.<note type="study">Note à ignorer.</note></verse>
+        <verse osisID="John.3.17">Suite <w lemma="fictif">fictive</w> du verset 17 <divineName>conservé</divineName>.</verse>
+        <title type="section">Titre de section à ignorer</title>
+        <verse osisID="John.3.18"><l>Poésie fictive du verset 18,</l><l>seconde ligne.</l></verse>
+      </chapter>
+      <chapter sID="John.4" osisID="John.4"/>
+      <verse sID="John.4.1" osisID="John.4.1"/>Verset jalon fictif quatre-un.<verse eID="John.4.1"/>
+      <chapter eID="John.4"/>
+    </div>
+    <div type="book" osisID="Ps">
+      <title>Psaumes démo OSIS</title>
+      <chapter osisID="Ps.23">
+        <verse osisID="Ps.23.1 Ps.23.2">Verset à osisID multiple (enregistré sous 23.1).</verse>
+      </chapter>
+    </div>
+  </osisText>
+</osis>

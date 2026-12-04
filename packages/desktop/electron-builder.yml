@@ -1,0 +1,17 @@
+appId: org.eyambastudio.app
+productName: Eyambastudio
+directories: { output: release }
+files:
+  - dist/**
+  - dist-electron/**
+  - package.json
+extraResources:
+  - from: ../server/dist
+    to: server
+  - from: ../server/node_modules
+    to: server/node_modules
+  - from: ../mobile/dist
+    to: mobile
+mac: { category: public.app-category.video, target: [dmg] }
+win: { target: [nsis] }
+linux: { target: [AppImage, deb] }

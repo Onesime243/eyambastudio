@@ -1,0 +1,8 @@
+﻿book;chapter;verse;text
+JHN;3;16;"Texte de démonstration CSV, Jean 3.16 : contenu fictif ; avec ""guillemets"" et point-virgule."
+Jean;3;17;Suite fictive du verset 17 (nom de livre français).
+John;3;18;"Verset multiligne
+fictif du verset 18."
+XXA;1;1;Livre inconnu à ignorer
+JHN;abc;1;Chapitre non numérique à ignorer
+JHN;4;1;Verset fictif quatre-un.

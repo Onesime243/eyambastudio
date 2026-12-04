@@ -1,0 +1,11 @@
+{
+  "edition": { "id": "demo-json", "title": "Démonstration JSON (texte fictif)", "abbreviation": "DJ", "language": "fr", "projectionAllowed": true, "broadcastAllowed": "unknown", "offlineAllowed": true, "attribution": "Fixture de test Eyambastudio" },
+  "books": [{ "id": "John", "name": "Jean démo JSON", "shortName": "JnJ", "aliases": ["Yoanedemo"] }],
+  "verses": [
+    { "book": "John", "chapter": 3, "verse": 16, "text": "Texte de démonstration JSON, Jean 3.16 : contenu fictif." },
+    { "book": "JHN", "chapter": 3, "verse": 17, "text": "Suite fictive du verset 17." },
+    { "book": "Jean", "chapter": 3, "verse": 18, "text": "   " },
+    { "book": "John", "chapter": 3, "verse": "x", "text": "Verset invalide à ignorer" },
+    { "book": "Inconnu", "chapter": 1, "verse": 1, "text": "Livre inconnu à ignorer" }
+  ]
+}
