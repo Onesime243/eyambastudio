@@ -37,10 +37,10 @@ jobs:
           path: .cache
           key: electron-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
       - run: pnpm install --frozen-lockfile
-      - name: Tests rapides (typage)
-        run: pnpm -r typecheck
       - name: Construction des paquets et copie plate du serveur
         run: pnpm dist:prepare
+      - name: Tests rapides (typage, après construction de @eyamba/shared)
+        run: pnpm -r typecheck
       - name: Vérification de l'icône (régénérée si absente)
         shell: bash
         run: test -f packages/desktop/build/icon.ico -a -f packages/desktop/build/icon.icns || node scripts/make-icons.mjs
