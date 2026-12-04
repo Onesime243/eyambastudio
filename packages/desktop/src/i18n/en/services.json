@@ -85,5 +85,8 @@
 "run.notes": "Note",
 "run.warnings": "Warning",
 "back": "← Services",
-"field.type": "Type"
+"field.type": "Type",
+  "summary.bilingual": "(bilingual)",
+  "payload.ref.placeholder": "John 3:16-17",
+  "export.file": "service"
 }

@@ -1,3 +1,5 @@
+import { t } from '../i18n/index.js';
+
 /** Client HTTP de l'API locale (cookie de session + en-tête anti-CSRF). */
 export class ApiError extends Error { constructor(public status: number, public code: string, message: string, public issues?: unknown) { super(message); } }
 
@@ -13,7 +15,7 @@ export async function api<T = unknown>(method: string, path: string, body?: unkn
   const r = await fetch(`/api/v1${path}`, { method, headers, body: payload, credentials: 'same-origin' });
   if (opts.raw) return r as unknown as T;
   const text = await r.text(); let data: unknown = null; try { data = text ? JSON.parse(text) : null; } catch { data = text; }
-  if (!r.ok) { const e = (data as { error?: { code: string; message: string; issues?: unknown } })?.error; throw new ApiError(r.status, e?.code ?? 'http_error', e?.message ?? `Erreur HTTP ${r.status}`, e?.issues); }
+  if (!r.ok) { const e = (data as { error?: { code: string; message: string; issues?: unknown } })?.error; throw new ApiError(r.status, e?.code ?? 'http_error', e?.message ?? t('common.error.http', { status: r.status }), e?.issues); }
   return data as T;
 }
 export const get = <T = unknown>(p: string) => api<T>('GET', p);

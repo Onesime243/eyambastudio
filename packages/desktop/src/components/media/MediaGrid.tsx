@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { del, put } from '../../lib/api.js';
 import { wsClient } from '../../lib/ws.js';
 import { Badge, Button, ConfirmButton, Field, Modal, toast } from '../ui.js';
-import { useT } from '../../i18n/index.js';
+import { useT, t as tr } from '../../i18n/index.js';
 import type { MediaAsset } from '@eyamba/shared';
 
 /** Média tel que renvoyé par l'API (étiquettes et URL de fichier en plus du domaine partagé). */
 export interface MediaAssetFull extends MediaAsset { tags: string[]; url: string }
-export const fmtBytes = (n: number): string => n >= 1e9 ? `${(n / 1e9).toFixed(2)} Go` : n >= 1e6 ? `${(n / 1e6).toFixed(1)} Mo` : `${Math.round(n / 1e3)} ko`;
+export const fmtBytes = (n: number): string => { const u = tr('common.unit.bytes').split('|'); return n >= 1e9 ? `${(n / 1e9).toFixed(2)} ${u[3]}` : n >= 1e6 ? `${(n / 1e6).toFixed(1)} ${u[2]}` : `${Math.round(n / 1e3)} ${u[1]}`; };
 const ICON: Record<MediaAsset['kind'], string> = { image: '▣', video: '▶', audio: '♫', other: '▢' };
 
 /** Miniature : l'image elle-même (redimensionnée par le navigateur) ; icône pour vidéo/audio/autre. */

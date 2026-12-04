@@ -3,7 +3,7 @@ import { get, post, put, del } from '../../lib/api.js';
 import { navigate } from '../../lib/router.js';
 import { useSlice } from '../../lib/store.js';
 import { Badge, Button, ConfirmButton, Field, Modal, Panel, toast } from '../ui.js';
-import { useT } from '../../i18n/index.js';
+import { useT, t as tr } from '../../i18n/index.js';
 import type { BibleEditionManifest, Scene } from '@eyamba/shared';
 import { SongPicker } from '../songs/SongLibrary.js';
 import { downloadFile, fmtDuration, type SongDetail } from '../songs/types.js';
@@ -35,7 +35,7 @@ export function ItemForm({ open, initial, onClose, onSubmit }: { open: boolean; 
         <SongPicker open={songPick} onClose={() => setSongPick(false)} onPick={(s) => { setF((x) => ({ ...x, title: x.title || s.title, payload: { ...x.payload, songId: s.id, songTitle: s.title } })); }} />
       </>}
       {f.type === 'verse' && <div className="grid cols-2">
-        <Field label={t('services.payload.ref')}><input value={String(f.payload.ref ?? '')} onChange={(e) => p('ref', e.target.value)} placeholder="Jean 3:16-17" /></Field>
+        <Field label={t('services.payload.ref')}><input value={String(f.payload.ref ?? '')} onChange={(e) => p('ref', e.target.value)} placeholder={t('services.payload.ref.placeholder')} /></Field>
         <Field label={t('services.payload.edition')}><select value={String(f.payload.editionId ?? '')} onChange={(e) => p('editionId', e.target.value || undefined)}><option value="">{t('services.payload.edition.default')}</option>{editions.filter((e) => e.status === 'installed').map((e) => <option key={e.id} value={e.id}>{e.abbreviation} — {e.title}</option>)}</select></Field>
       </div>}
       {f.type === 'media' && <>
@@ -69,8 +69,8 @@ export function ServiceEditor({ service, onChanged }: { service: ServiceFull; on
     <Panel title={t('services.field.title')} actions={<span className="row wrap">
       <Button variant="live" onClick={() => navigate(`/services/${service.id}/run`)}>▶ {t('services.run')}</Button>
       <Button size="sm" onClick={() => setTplName(service.title)}>{t('services.toTemplate')}</Button>
-      <Button size="sm" onClick={() => downloadFile(`/services/${service.id}/export`, `culte-${service.startsAt.slice(0, 10)}.json`).catch((e) => toast((e as Error).message, 'err'))}>{t('services.export.json')}</Button>
-      <Button size="sm" onClick={() => downloadFile(`/services/${service.id}/export.csv`, `culte-${service.startsAt.slice(0, 10)}.csv`).catch((e) => toast((e as Error).message, 'err'))}>{t('services.export.csv')}</Button>
+      <Button size="sm" onClick={() => downloadFile(`/services/${service.id}/export`, `${t('services.export.file')}-${service.startsAt.slice(0, 10)}.json`).catch((e) => toast((e as Error).message, 'err'))}>{t('services.export.json')}</Button>
+      <Button size="sm" onClick={() => downloadFile(`/services/${service.id}/export.csv`, `${t('services.export.file')}-${service.startsAt.slice(0, 10)}.csv`).catch((e) => toast((e as Error).message, 'err'))}>{t('services.export.csv')}</Button>
       <Button size="sm" onClick={() => setReport(true)}>{t('services.report')}</Button>
     </span>}>
       <div className="grid cols-4">
@@ -105,7 +105,7 @@ export function ServiceEditor({ service, onChanged }: { service: ServiceFull; on
 /** Résumé court de la charge utile d'un item pour la liste. */
 export function summary(it: ServiceItem): string {
   const p = it.payload;
-  if (it.type === 'song' && typeof p.songTitle === 'string') return ` : ${p.songTitle}${p.translationId ? ' (bilingue)' : ''}`;
+  if (it.type === 'song' && typeof p.songTitle === 'string') return ` : ${p.songTitle}${p.translationId ? ` ${tr('services.summary.bilingual')}` : ''}`;
   if (it.type === 'verse') return ` : ${String(p.ref ?? '')}`;
   if (it.type === 'scene') return ` : ${String(p.sceneName ?? '')}`;
   if (it.type === 'announcement' || it.type === 'freetext') { const s = String(p.body ?? p.text ?? ''); return s ? ` : ${s.slice(0, 50)}${s.length > 50 ? '…' : ''}` : ''; }

@@ -104,5 +104,9 @@
   "error.noEdition": "Choose an installed primary edition.",
   "compare.missingA": "Missing in primary edition",
   "compare.missingB": "Missing in secondary edition",
-  "compare.mapped": "mapping applied"
+  "compare.mapped": "mapping applied",
+  "action.openChapter": "Open chapter",
+  "side.scope": "List scope",
+  "side.shared": "shared",
+  "import.editionIdPlaceholder": "e.g. fr-lsg1910"
 }

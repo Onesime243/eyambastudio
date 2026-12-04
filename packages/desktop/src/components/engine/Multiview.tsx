@@ -16,7 +16,7 @@ export function Multiview({ max = 4 }: { max?: number }) {
   return <div className="col">
     <div className="row"><span className="small muted grow">{t('control.multiview.count', { n: online.length, total: cams.length })}</span><Button size="sm" onClick={() => setLive(!live)} aria-pressed={live}>{live ? t('control.multiview.stop') : t('control.multiview.start')}</Button></div>
     {live ? <div className="multiview">{online.slice(0, max).map((c) => <div key={c.id} className="cam-cell"><iframe title={c.label} src={`#/camfeed/${encodeURIComponent(c.id)}`} /><span className="tag">{c.label}</span></div>)}</div>
-      : <div className="list">{cams.map((c) => <div key={c.id} className="list-item" style={{ cursor: 'default' }}><span className="grow">{c.label}</span><Badge kind={c.status === 'online' ? 'ok' : c.status === 'degraded' ? 'warn' : ''}>{c.status}</Badge></div>)}</div>}
+      : <div className="list">{cams.map((c) => <div key={c.id} className="list-item" style={{ cursor: 'default' }}><span className="grow">{c.label}</span><Badge kind={c.status === 'online' ? 'ok' : c.status === 'degraded' ? 'warn' : ''}>{t(`cameras.status.${c.status}`)}</Badge></div>)}</div>}
     {live && online.length > max && <p className="dim small">{t('control.multiview.limited', { max })}</p>}
   </div>;
 }

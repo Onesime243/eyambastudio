@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { useSlice } from '../../lib/store.js';
 import { wsClient } from '../../lib/ws.js';
+import { useT } from '../../i18n/index.js';
 import { Button, Badge, toast } from '../ui.js';
 import { SlideThumb } from '../../output/SlideRenderer.js';
 import { DEFAULT_THEME, type ProjectionState, type Theme } from '@eyamba/shared';
@@ -10,8 +11,9 @@ import { DEFAULT_THEME, type ProjectionState, type Theme } from '@eyamba/shared'
  * Réutilisé dans les vues Bible, Chants, Cultes et Régie.
  */
 export function ProjectionPanel({ compact }: { compact?: boolean }) {
+  const { t } = useT();
   const p = useSlice<ProjectionState>('projection'); const themes = useSlice<Theme[]>('themes'); const church = useSlice<{ logoAssetId?: string | null }>('church');
-  const theme = themes?.find((t) => t.id === p?.themeId) ?? DEFAULT_THEME; const logoUrl = church?.logoAssetId ? `/api/v1/media/${church.logoAssetId}/file` : null;
+  const theme = themes?.find((x) => x.id === p?.themeId) ?? DEFAULT_THEME; const logoUrl = church?.logoAssetId ? `/api/v1/media/${church.logoAssetId}/file` : null;
   const run = (name: string, payload?: unknown) => wsClient.command(name, payload).catch((e) => toast((e as Error).message, 'err'));
   useEffect(() => {
     const h = (e: KeyboardEvent) => {
@@ -31,14 +33,14 @@ export function ProjectionPanel({ compact }: { compact?: boolean }) {
       <div><SlideThumb content={p.live} theme={theme} label="LIVE" kind="program" logoUrl={logoUrl} /></div>
     </div>
     <div className="row wrap">
-      <Button variant="live" size={compact ? '' : 'lg'} onClick={() => run('projection.go')} disabled={p.locked} title="Espace / F5">GO ▶</Button>
-      <Button onClick={() => run('projection.quick', { action: 'blank' })} disabled={p.locked} className={p.live.kind === 'blank' ? 'primary' : ''} title="B">Noir</Button>
-      <Button onClick={() => run('projection.quick', { action: 'clear' })} disabled={p.locked} className={p.live.kind === 'clear' ? 'primary' : ''} title="C">Effacer</Button>
-      <Button onClick={() => run('projection.quick', { action: 'logo' })} disabled={p.locked} className={p.live.kind === 'logo' ? 'primary' : ''} title="L">Logo</Button>
-      <Button onClick={() => run('projection.undo')} disabled={p.locked} title="Ctrl/Cmd+Maj+Z">↶ Annuler</Button>
-      <Button onClick={() => run('projection.lock', { locked: !p.locked })} className={p.locked ? 'danger' : ''}>{p.locked ? '🔒 Verrouillé' : '🔓 Verrou'}</Button>
-      <select value={p.themeId} onChange={(e) => run('projection.setTheme', { themeId: e.target.value })} style={{ width: 'auto' }} aria-label="Thème">{(themes ?? [DEFAULT_THEME]).map((t) => <option key={t.id} value={t.id}>{t.name}</option>)}</select>
-      {p.locked && <Badge kind="warn">Sortie verrouillée</Badge>}
+      <Button variant="live" size={compact ? '' : 'lg'} onClick={() => run('projection.go')} disabled={p.locked} title={t('projection.key.go')}>{t('projection.go')} ▶</Button>
+      <Button onClick={() => run('projection.quick', { action: 'blank' })} disabled={p.locked} className={p.live.kind === 'blank' ? 'primary' : ''} title="B">{t('projection.blank')}</Button>
+      <Button onClick={() => run('projection.quick', { action: 'clear' })} disabled={p.locked} className={p.live.kind === 'clear' ? 'primary' : ''} title="C">{t('projection.clear')}</Button>
+      <Button onClick={() => run('projection.quick', { action: 'logo' })} disabled={p.locked} className={p.live.kind === 'logo' ? 'primary' : ''} title="L">{t('projection.logo')}</Button>
+      <Button onClick={() => run('projection.undo')} disabled={p.locked} title={t('projection.key.undo')}>↶ {t('projection.undo')}</Button>
+      <Button onClick={() => run('projection.lock', { locked: !p.locked })} className={p.locked ? 'danger' : ''} aria-pressed={p.locked}>{p.locked ? `🔒 ${t('projection.locked')}` : `🔓 ${t('projection.lock')}`}</Button>
+      <select value={p.themeId} onChange={(e) => run('projection.setTheme', { themeId: e.target.value })} style={{ width: 'auto' }} aria-label={t('projection.theme')} title={t('projection.theme')}>{(themes ?? [DEFAULT_THEME]).map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}</select>
+      {p.locked && <Badge kind="warn">{t('projection.outputLocked')}</Badge>}
     </div>
   </div>;
 }

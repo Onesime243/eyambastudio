@@ -1,17 +1,91 @@
+# Configuration electron-builder d'Eyambastudio.
+# Préparer d'abord : `pnpm dist:prepare` (construction de tous les paquets + copie plate du serveur dans staging/server).
+# Aucune signature ni notarisation : CSC_IDENTITY_AUTO_DISCOVERY=false (voir docs/installation.md).
 appId: org.eyambastudio.app
 productName: Eyambastudio
-directories: { output: release }
+copyright: Copyright © 2026 Eyambastudio (AGPL-3.0-only)
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+directories:
+  output: release
+  buildResources: build
+asar: true
+npmRebuild: false
+nodeGypRebuild: false
+buildDependenciesFromSource: false
+compression: normal
+afterPack: build/after-pack.js
+electronLanguages: [fr, en]
 files:
-  - dist/**
   - dist-electron/**
   - package.json
+  - "!**/*.map"
+  - "!node_modules/react/**"
+  - "!node_modules/react-dom/**"
+  - "!node_modules/scheduler/**"
 extraResources:
-  - from: ../server/dist
+  # Service local (copie plate produite par scripts/deploy-server.mjs) : lancé par Electron avec ELECTRON_RUN_AS_NODE=1
+  - from: staging/server
     to: server
-  - from: ../server/node_modules
+  # Le node_modules racine d'un dossier source est toujours exclu par electron-builder : copie explicite
+  - from: staging/server/node_modules
     to: server/node_modules
+  # Interface opérateur compilée (hors asar : lue par Fastify dans le processus serveur)
+  - from: dist
+    to: web
+  # PWA caméra servie sous /cam/
   - from: ../mobile/dist
     to: mobile
-mac: { category: public.app-category.video, target: [dmg] }
-win: { target: [nsis] }
-linux: { target: [AppImage, deb] }
+  # Icône de fenêtre (Linux)
+  - from: build/icon.png
+    to: icon.png
+mac:
+  category: public.app-category.video
+  icon: build/icon.icns
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  identity: null
+  hardenedRuntime: false
+  gatekeeperAssess: false
+  darkModeSupport: true
+  minimumSystemVersion: "12.0"
+  extendInfo:
+    NSCameraUsageDescription: Eyambastudio peut utiliser la caméra de cet ordinateur comme source vidéo.
+    NSMicrophoneUsageDescription: Eyambastudio peut utiliser le microphone de cet ordinateur comme source audio.
+    NSLocalNetworkUsageDescription: Eyambastudio communique avec OBS Studio et les téléphones-caméras du réseau local.
+dmg:
+  sign: false
+  writeUpdateInfo: false
+  contents:
+    - { x: 140, y: 180, type: file }
+    - { x: 420, y: 180, type: link, path: /Applications }
+win:
+  icon: build/icon.ico
+  target:
+    - target: nsis
+      arch: [x64]
+  signAndEditExecutable: true
+  verifyUpdateCodeSignature: false
+  requestedExecutionLevel: asInvoker
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Eyambastudio
+  runAfterFinish: true
+  deleteAppDataOnUninstall: false
+  artifactName: ${productName}-Setup-${version}-${arch}.${ext}
+  installerLanguages: [fr_FR, en_US]
+  language: "1036"
+linux:
+  icon: build/icon.png
+  category: AudioVideo
+  maintainer: Eyambastudio
+  target:
+    - target: AppImage
+      arch: [x64]

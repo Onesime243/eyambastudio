@@ -49,7 +49,7 @@ export function EditionsManager({ open, onClose, editions, canImport, maxImportB
       <p className="muted small">{t('bible.import.intro')} {t('bible.import.maxSize', { mb: Math.round(maxImportBytes / 1048576) })}</p>
       <div className="grid cols-3">
         <Field label={t('bible.import.editionId')} hint={t('bible.import.editionIdHint')}>
-          <input list="bible-edition-ids" value={editionId} onChange={(e) => pickManifest(e.target.value)} placeholder="ex. fr-lsg1910" />
+          <input list="bible-edition-ids" value={editionId} onChange={(e) => pickManifest(e.target.value)} placeholder={t('bible.import.editionIdPlaceholder')} />
           <datalist id="bible-edition-ids">{editions.filter((e) => e.status !== 'blocked').map((e) => <option key={e.id} value={e.id}>{e.title}</option>)}</datalist>
         </Field>
         <Field label={t('bible.import.editionTitle')}><input value={title} onChange={(e) => setTitle(e.target.value)} /></Field>

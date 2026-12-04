@@ -30,5 +30,6 @@
 "picker.title": "Choisir un média",
 "picker.pick": "Choisir",
 "notProjectable": "Les fichiers audio ne se projettent pas.",
-"filename": "Nom du fichier"
+"filename": "Nom du fichier",
+  "tags.placeholder": "fond, annonce, noël…"
 }

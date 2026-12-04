@@ -34,7 +34,7 @@ const T: Record<string, [string, string]> = {
   restart: ['Recommencer', 'Start over'], errorTitle: ['Erreur', 'Error'], retry: ['Réessayer', 'Retry'],
   notSecure: ['Cette page doit être ouverte en HTTPS (adresse commençant par https://) pour accéder à la caméra.', 'This page must be opened over HTTPS (address starting with https://) to access the camera.'],
   hidden: ['Page passée en arrière-plan : la caméra a pu être coupée. Revenez au premier plan.', 'Page went to the background: the camera may have been stopped. Bring it back to the foreground.'],
-  deviceName: ['Nom de cet appareil (facultatif)', 'Name of this device (optional)'],
+  deviceName: ['Nom de cet appareil (facultatif)', 'Name of this device (optional)'], devicePlaceholder: ['iPhone chœur', 'Choir iPhone'],
   caHint: ['Avertissement de certificat ? Installez l’AC locale : /api/v1/network/ca.crt (voir la régie, Paramètres › Réseau).', 'Certificate warning? Install the local CA: /api/v1/network/ca.crt (see Settings › Network in the control room).'],
 };
 const t = (k: string) => (T[k] ?? [k, k])[lang === 'fr' ? 0 : 1];
@@ -188,7 +188,7 @@ function renderError() {
 function renderCode() {
   h(`<main class="screen"><h1>${t('title')}</h1><p>${t('codeIntro')}</p>
     <label class="field"><span>${t('codeLabel')}</span><input id="code" class="code" inputmode="latin" autocapitalize="characters" autocomplete="one-time-code" maxlength="7" value="${esc(code)}" placeholder="ABC123"></label>
-    <label class="field"><span>${t('deviceName')}</span><input id="label" maxlength="80" value="${esc(deviceLabel)}" placeholder="iPhone chœur"></label>
+    <label class="field"><span>${t('deviceName')}</span><input id="label" maxlength="80" value="${esc(deviceLabel)}" placeholder="${esc(t('devicePlaceholder'))}"></label>
     ${errorMsg ? `<p class="warn" role="alert">✖ ${esc(errorMsg)}</p>` : ''}
     <button class="big primary" id="go">${t('codeSubmit')}</button>
     <p class="dim small">${t('caHint')}</p></main>`);
@@ -272,7 +272,7 @@ function patchStats() {
 }
 
 /* ---- démarrage ---- */
-document.title = t('title');
+document.title = t('title'); document.documentElement.lang = lang;
 if (session) {
   // Session mémorisée (rechargement) : on reprend sans ressaisir le code ; le serveur dira si elle est encore valable.
   step = 'permission';

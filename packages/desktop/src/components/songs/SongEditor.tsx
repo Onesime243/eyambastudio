@@ -95,9 +95,9 @@ export function SongEditor({ song, onSaved }: { song: SongDetail | null; onSaved
       {arr.order.length === 0 ? <div className="dim small">{t('songs.arrangement.empty')}</div> : <div className="row wrap" role="list">
         {arr.order.map((l, i) => <div key={i} role="listitem" draggable onDragStart={() => setDrag(i)} onDragOver={(e) => e.preventDefault()} onDrop={() => { if (drag !== null) moveOrder(drag, i); setDrag(null); }} className="list-item" style={{ padding: '4px 8px', gap: 4, cursor: 'grab', opacity: drag === i ? .5 : 1 }}>
           <span className="pill">{i + 1}</span><span>{l}</span>
-          <Button size="sm" variant="ghost" className="icon" onClick={() => moveOrder(i, i - 1)} disabled={i === 0} aria-label="←">←</Button>
-          <Button size="sm" variant="ghost" className="icon" onClick={() => moveOrder(i, i + 1)} disabled={i === arr.order.length - 1} aria-label="→">→</Button>
-          <Button size="sm" variant="ghost" className="icon" onClick={() => setArr({ order: arr.order.filter((_, k) => k !== i) })} aria-label="✕">✕</Button>
+          <Button size="sm" variant="ghost" className="icon" onClick={() => moveOrder(i, i - 1)} disabled={i === 0} aria-label={t('songs.order.left')} title={t('songs.order.left')}>←</Button>
+          <Button size="sm" variant="ghost" className="icon" onClick={() => moveOrder(i, i + 1)} disabled={i === arr.order.length - 1} aria-label={t('songs.order.right')} title={t('songs.order.right')}>→</Button>
+          <Button size="sm" variant="ghost" className="icon" onClick={() => setArr({ order: arr.order.filter((_, k) => k !== i) })} aria-label={t('songs.order.remove')} title={t('songs.order.remove')}>✕</Button>
         </div>)}
       </div>}
       <div className="dim small" style={{ marginTop: 6 }}>{t('songs.arrangement.hint')}</div>

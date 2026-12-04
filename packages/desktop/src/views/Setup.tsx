@@ -13,7 +13,7 @@ export function SetupView() {
     <p className="muted">{t('common.setup.intro')}</p>
     <form className="col" onSubmit={async (e) => { e.preventDefault(); setBusy(true); setErr(null); try { const r = await post<{ token: string }>('/setup', { churchName: f.churchName, locale, timezone: f.timezone, admin: { username: f.username, displayName: f.displayName || f.username, password: f.password } }); setToken(r.token); await refreshSession(); wsClient.reconnect(); } catch (e2) { setErr(e2); } finally { setBusy(false); } }}>
       <Field label={t('common.setup.churchName')}><input autoFocus value={f.churchName} onChange={up('churchName')} required /></Field>
-      <Field label={t('common.setup.locale')}><select value={locale} onChange={(e) => setLocale(e.target.value as 'fr' | 'en')}><option value="fr">Français</option><option value="en">English</option></select></Field>
+      <Field label={t('common.setup.locale')}><select value={locale} onChange={(e) => setLocale(e.target.value as 'fr' | 'en')}><option value="fr">{t('common.lang.fr')}</option><option value="en">{t('common.lang.en')}</option></select></Field>
       <Field label={t('common.setup.timezone')}><input value={f.timezone} onChange={up('timezone')} /></Field>
       <hr />
       <Field label={t('common.setup.adminUser')}><input value={f.username} onChange={up('username')} required /></Field>

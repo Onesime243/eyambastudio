@@ -8,16 +8,18 @@ import { EngineTab } from '../components/settings/EngineTab.js';
 import { NetworkTab } from '../components/settings/NetworkTab.js';
 import { BackupsTab } from '../components/settings/BackupsTab.js';
 import { AuditTab } from '../components/settings/AuditTab.js';
+import { AboutTab } from '../components/settings/AboutTab.js';
+import { AppearanceTab } from '../components/settings/AppearanceTab.js';
 
-const TABS = [['church', 'Église', 'church.manage'], ['users', 'Comptes et rôles', 'users.manage'], ['displays', 'Écrans', 'displays.read'], ['engine', 'Moteur vidéo', 'scenes.read'], ['network', 'Réseau et téléphones', 'cameras.read'], ['backups', 'Sauvegardes', 'backup.manage'], ['audit', 'Journal', 'audit.read']] as const;
+const TABS = [['church', 'church.manage'], ['users', 'users.manage'], ['displays', 'displays.read'], ['engine', 'scenes.read'], ['network', 'cameras.read'], ['backups', 'backup.manage'], ['audit', 'audit.read'], ['appearance', null], ['about', null]] as const;
 
 export function SettingsView({ tab = 'church' }: { tab?: string }) {
   const { t } = useT(); const s = useSession();
-  const visible = TABS.filter(([, , perm]) => s.permissions.has(perm));
+  const visible = TABS.filter(([, perm]) => perm === null || s.permissions.has(perm));
   const current = visible.some(([k]) => k === tab) ? tab : visible[0]?.[0];
   return <div>
     <div className="page-head"><h1>{t('common.nav.settings')}</h1></div>
-    <div className="row" style={{ gap: 4, marginBottom: 12, flexWrap: 'wrap' }}>{visible.map(([k, label]) => <a key={k} href={`#/settings/${k}`} className={`btn sm ${current === k ? 'primary' : ''}`}>{label}</a>)}</div>
-    {current === 'church' && <ChurchTab />}{current === 'users' && <UsersTab />}{current === 'displays' && <DisplaysTab />}{current === 'engine' && <EngineTab />}{current === 'network' && <NetworkTab />}{current === 'backups' && <BackupsTab />}{current === 'audit' && <AuditTab />}
+    <div className="tabs">{visible.map(([k]) => <a key={k} href={`#/settings/${k}`} className={`btn sm ${current === k ? 'primary' : ''}`}>{t(`common.settings.tab.${k}`)}</a>)}</div>
+    {current === 'church' && <ChurchTab />}{current === 'users' && <UsersTab />}{current === 'displays' && <DisplaysTab />}{current === 'engine' && <EngineTab />}{current === 'network' && <NetworkTab />}{current === 'backups' && <BackupsTab />}{current === 'audit' && <AuditTab />}{current === 'appearance' && <AppearanceTab />}{current === 'about' && <AboutTab />}
   </div>;
 }

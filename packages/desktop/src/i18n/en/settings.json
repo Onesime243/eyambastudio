@@ -1,0 +1,34 @@
+{
+  "audit.title": "Audit log (no secrets)", "audit.date": "Date", "audit.action": "Action", "audit.target": "Target", "audit.user": "User", "audit.details": "Details",
+
+  "backups.title": "Database backups", "backups.now": "Back up now", "backups.created": "Backup created: {file}",
+  "backups.file": "File", "backups.date": "Date", "backups.size": "Size", "backups.show": "Show",
+  "backups.restore.before": "Restore: stop the application, replace",
+  "backups.restore.middle": "in the data folder with the backup (see docs/06_sauvegarde_restauration.md). Secrets stay encrypted with the vault key (",
+  "backups.restore.after": "), to be backed up separately and securely.",
+
+  "church.title": "Church identity", "church.color": "Primary color", "church.logo": "Logo (from the media library)",
+  "church.logoHint": "Used for the “Logo” slide and the overlay.", "church.logoNone": "— none —", "church.interface": "Interface: {locale}",
+
+  "displays.title": "Screens and monitors", "displays.identify": "Identify screens", "displays.redetect": "Detect again",
+  "displays.empty": "No screen detected. Launch the desktop application (Electron) for automatic detection.",
+  "displays.col.screen": "Screen", "displays.col.resolution": "Resolution", "displays.col.state": "Status", "displays.col.role": "Role",
+  "displays.internal": "built-in", "displays.connected": "Connected", "displays.disconnected": "Disconnected", "displays.forget": "Forget",
+  "displays.note": "Only one “Audience” screen and one “Stage display” at a time. Output windows open full screen on the chosen display; the audience projection is independent of the broadcast video program.",
+  "displays.role.unassigned": "Unused", "displays.role.audience": "Audience (projection)", "displays.role.stage": "Stage display", "displays.role.preview": "Preview", "displays.role.secondary": "Secondary output",
+
+  "network.title": "Local network access", "network.operator": "Control room (this computer):", "network.phones": "Phones and other computers (HTTPS):",
+  "network.note": "The service listens on all interfaces over HTTPS with a local certificate. Do not expose this port on the Internet (no port forwarding on the router).",
+  "network.unavailable": "Network information unavailable (local HTTPS not started?).",
+  "network.ca.title": "Local certificate (CA)", "network.ca.intro": "Mobile browsers require HTTPS to access the camera. Two options:",
+  "network.ca.option1": "Accept the security warning on the phone at the first visit (Safari iOS: “Show details” → “Visit this website”).",
+  "network.ca.option2.before": "Install the local authority on the phones (no warning): file",
+  "network.ca.option2.middle": ", downloadable from", "network.ca.option2.after": "; see",
+  "network.hosts": "Covered hosts: {hosts}",
+
+  "users.title": "Local accounts", "users.saved": "Account saved.",
+  "users.col.username": "Username", "users.col.name": "Name", "users.col.roles": "Roles", "users.col.state": "Status",
+  "users.disabled": "disabled", "users.active": "active", "users.enable": "Re-enable", "users.disable": "Disable",
+  "users.delete.confirm": "Delete account {username}?", "users.edit": "Edit account", "users.new": "New account",
+  "users.username": "Username", "users.displayName": "Display name", "users.password.new": "New password (leave empty to keep)", "users.password": "Password (10 characters minimum)", "users.roles": "Roles"
+}

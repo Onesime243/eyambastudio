@@ -19,7 +19,7 @@ export function SidePanels({ editions, prepared, scope, onScope, onPreparedChang
   return <div className="col">
     <div className="row" role="tablist">{tabs.map((x) => <Button key={x.id} size="sm" className={tab === x.id ? 'primary' : ''} onClick={() => setTab(x.id)} role="tab" aria-selected={tab === x.id}>{x.label} <span className="pill">{x.n}</span></Button>)}</div>
     {tab === 'prepared' && <div className="col">
-      <div className="row"><select value={scope} onChange={(e) => onScope(e.target.value as 'user' | 'global')} style={{ width: 'auto' }} aria-label="scope"><option value="user">{t('bible.side.scope.user')}</option><option value="global" disabled={!canShare && scope !== 'global'}>{t('bible.side.scope.global')}</option></select></div>
+      <div className="row"><select value={scope} onChange={(e) => onScope(e.target.value as 'user' | 'global')} style={{ width: 'auto' }} aria-label={t('bible.side.scope')}><option value="user">{t('bible.side.scope.user')}</option><option value="global" disabled={!canShare && scope !== 'global'}>{t('bible.side.scope.global')}</option></select></div>
       {prepared.length === 0 ? <Empty>{t('bible.side.preparedEmpty')}</Empty> : <ol className="list" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
         {prepared.map((p, i) => <li key={p.id} className="list-item" style={{ cursor: 'default' }}>
           <span className="dim mono small">{i + 1}</span>
@@ -34,7 +34,7 @@ export function SidePanels({ editions, prepared, scope, onScope, onPreparedChang
     </div>}
     {tab === 'favorites' && (favorites.length === 0 ? <Empty>{t('bible.side.favoritesEmpty')}</Empty> : <div className="list">
       {favorites.map((f) => <div key={f.id} className="list-item" style={{ cursor: 'default' }}>
-        <div className="grow"><div>{f.label ?? f.reference}</div><div className="dim small">{f.reference} · {abbr(f.editionId)}{f.shared ? ' · partagé' : ''}</div></div>
+        <div className="grow"><div>{f.label ?? f.reference}</div><div className="dim small">{f.reference} · {abbr(f.editionId)}{f.shared ? ` · ${t('bible.side.shared')}` : ''}</div></div>
         <Button size="sm" onClick={() => onPreview(f.editionId ?? '', f.reference)} disabled={!f.editionId}>{t('bible.action.preview')}</Button>
         <Button size="sm" variant="ghost" onClick={() => onRemoveFavorite(f.id)} title={t('bible.action.unfavorite')} aria-label={t('bible.action.unfavorite')}>✕</Button>
       </div>)}

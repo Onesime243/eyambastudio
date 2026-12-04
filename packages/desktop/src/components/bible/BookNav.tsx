@@ -21,7 +21,7 @@ export function BookNav({ books, bookId, chapters, chapter, onBook, onChapter }:
     <div>
       <h3>{t('bible.nav.chapters')}</h3>
       {!bookId ? <p className="dim small">{t('bible.nav.selectBook')}</p> : <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(38px, 1fr))', gap: 4, maxHeight: '28vh', overflow: 'auto' }}>
-        {chapters.map((c) => <button key={c.chapter} type="button" className={`btn sm ${c.chapter === chapter ? 'primary' : ''}`} style={{ justifyContent: 'center', padding: '4px 0' }} onClick={() => onChapter(c.chapter)} aria-pressed={c.chapter === chapter} title={`${c.verseCount} v.`}>{c.chapter}</button>)}
+        {chapters.map((c) => <button key={c.chapter} type="button" className={`btn sm ${c.chapter === chapter ? 'primary' : ''}`} style={{ justifyContent: 'center', padding: '4px 0' }} onClick={() => onChapter(c.chapter)} aria-pressed={c.chapter === chapter} title={t('bible.edition.verses', { n: c.verseCount })}>{c.chapter}</button>)}
       </div>}
     </div>
   </div>;

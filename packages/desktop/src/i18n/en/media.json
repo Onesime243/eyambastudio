@@ -30,5 +30,6 @@
 "picker.title": "Pick a media",
 "picker.pick": "Pick",
 "notProjectable": "Audio files cannot be projected.",
-"filename": "File name"
+"filename": "File name",
+  "tags.placeholder": "background, announcement, christmas…"
 }

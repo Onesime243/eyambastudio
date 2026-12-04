@@ -5,6 +5,7 @@ import { useSession, logout } from '../lib/session.js';
 import { wsClient } from '../lib/ws.js';
 import { useSlice } from '../lib/store.js';
 import { Badge, Button } from './ui.js';
+import { useTheme } from '../lib/theme.js';
 import type { EngineStatus } from '@eyamba/shared';
 
 const NAV: { path: string; key: string; icon: string }[] = [
@@ -14,7 +15,7 @@ const NAV: { path: string; key: string; icon: string }[] = [
 ];
 
 export function Shell({ children }: { children: ReactNode }) {
-  const { t } = useT(); const { path } = useHashRoute(); const session = useSession();
+  const { t, locale, setLocale } = useT(); const { path } = useHashRoute(); const session = useSession(); const { resolved, setTheme } = useTheme();
   const [ws, setWs] = useState(wsClient.status);
   useEffect(() => wsClient.onStatus(setWs), []);
   const engine = useSlice<EngineStatus>('engine'); const broadcast = useSlice<{ active: boolean; rehearsal: boolean; sending: number }>('broadcast'); const recording = useSlice<{ active: boolean }>('recording');
@@ -32,10 +33,12 @@ export function Shell({ children }: { children: ReactNode }) {
       </span>
       <span className="right row">
         <span className="small muted">{session.user?.displayName} · {session.user?.roles.map((r) => t(`common.role.${r}`)).join(', ')}</span>
+        <Button size="sm" variant="ghost" onClick={() => setLocale(locale === 'fr' ? 'en' : 'fr')} title={t('common.appearance.language')} aria-label={t('common.appearance.language')}>{locale === 'fr' ? 'FR' : 'EN'}</Button>
+        <Button size="sm" variant="ghost" onClick={() => setTheme(resolved === 'dark' ? 'light' : 'dark')} title={t('common.theme.label')} aria-label={t('common.theme.label')}>{resolved === 'dark' ? '☾' : '☀'}</Button>
         <Button size="sm" variant="ghost" onClick={() => void logout()}>{t('common.action.logout')}</Button>
       </span>
     </header>
-    <nav aria-label="Navigation">
+    <nav aria-label={t('common.nav.label')}>
       {NAV.map((n, i) => <a key={n.path} href={`#${n.path}`} className={(n.path === '/' ? path === '/' : path.startsWith(n.path)) ? 'active' : ''}><span aria-hidden>{n.icon}</span>{t(`common.nav.${n.key}`)}<span className="kbd nav-key">{i === 9 ? 0 : i + 1}</span></a>)}
     </nav>
     <main>{children}</main>

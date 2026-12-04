@@ -12,5 +12,9 @@
   "import.title": "Importer des chants", "import.drop": "Déposez des fichiers ici ou choisissez-les : TXT, Markdown, CSV, OpenLyrics XML, PPTX", "import.choose": "Choisir des fichiers", "import.preview": "Analyser", "import.analyzing": "Analyse…", "import.results": "Résultat de l’analyse", "import.file": "Fichier", "import.format": "Format", "import.song": "Chant", "import.sections": "Sections", "import.status": "État", "import.duplicate": "Doublon de « {title} »", "import.replace": "Remplacer les doublons par la version importée", "import.validate": "Importer la sélection ({n})", "import.done": "{created} créé(s), {replaced} remplacé(s), {skipped} ignoré(s), {errors} erreur(s)", "import.errors": "Erreurs", "import.warnings": "Avertissements", "import.ok": "Prêt",
   "playlist.new": "Nouvelle liste", "playlist.name": "Nom de la liste", "playlist.add": "Ajouter un chant", "playlist.empty": "Liste vide : ajoutez des chants depuis la bibliothèque.", "playlist.delete": "Supprimer la liste", "playlist.delete.confirm": "Supprimer cette liste de lecture ?", "playlist.songs": "{n} chant(s)",
   "usage.title": "Utilisations (rapport de licence)", "usage.from": "Du", "usage.to": "Au", "usage.export": "Exporter en CSV", "usage.date": "Date", "usage.context": "Contexte", "usage.service": "Culte", "usage.none": "Aucune utilisation sur la période.",
-  "picker.title": "Choisir un chant", "picker.pick": "Choisir"
+  "picker.title": "Choisir un chant", "picker.pick": "Choisir",
+  "order.left": "Vers la gauche",
+  "order.right": "Vers la droite",
+  "order.remove": "Retirer de l’ordre",
+  "usage.file": "utilisations-chants"
 }

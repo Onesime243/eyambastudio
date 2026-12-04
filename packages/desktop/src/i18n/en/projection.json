@@ -1,0 +1,7 @@
+{
+  "go": "GO", "blank": "Black", "clear": "Clear", "logo": "Logo", "undo": "Undo",
+  "lock": "Lock", "locked": "Locked", "outputLocked": "Output locked", "theme": "Theme",
+  "key.go": "Space / F5", "key.undo": "Ctrl/Cmd+Shift+Z",
+  "stage.next": "Next",
+  "output.title": "Eyambastudio — {role} output"
+}

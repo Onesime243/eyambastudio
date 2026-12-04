@@ -1,7 +1,7 @@
 import React from 'react';
 import type { CameraSource } from '@eyamba/shared';
 import { Badge } from '../ui.js';
-import { useT } from '../../i18n/index.js';
+import { useT, t as tr } from '../../i18n/index.js';
 
 /** Badge d'état d'une source : texte + couleur (jamais la couleur seule). */
 export function StatusBadge({ status }: { status: CameraSource['status'] }) {
@@ -18,7 +18,7 @@ export async function copyText(text: string): Promise<boolean> {
   catch { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok; }
 }
 
-export const fmtRes = (s?: CameraSource['stats']) => (s?.width && s?.height ? `${s.width}×${s.height}${s.fps ? ` · ${Math.round(s.fps)} i/s` : ''}` : '—');
+export const fmtRes = (s?: CameraSource['stats']) => (s?.width && s?.height ? `${s.width}×${s.height}${s.fps ? ` · ${Math.round(s.fps)} ${tr('common.unit.fps')}` : ''}` : '—');
 export const fmtKbps = (v?: number) => (v === undefined ? '—' : v >= 1000 ? `${(v / 1000).toFixed(1)} Mbit/s` : `${Math.round(v)} kbit/s`);
 export const fmtMs = (v?: number) => (v === undefined ? '—' : `${Math.round(v)} ms`);
 export const fmtBattery = (v?: number | null) => (v === undefined || v === null ? '—' : `${Math.round(v * 100)} %`);

@@ -15,7 +15,15 @@
     "test": "pnpm -r run test",
     "typecheck": "pnpm -r run typecheck",
     "server": "node packages/server/dist/cli.js",
-    "demo:seed": "node packages/server/dist/cli.js seed-demo"
+    "demo:seed": "node packages/server/dist/cli.js seed-demo",
+    "icons": "node scripts/make-icons.mjs",
+    "dist:prepare": "pnpm build && node scripts/deploy-server.mjs",
+    "dist:mac": "pnpm dist:prepare && pnpm --filter @eyamba/desktop dist:mac",
+    "dist:win": "pnpm dist:prepare && pnpm --filter @eyamba/desktop dist:win",
+    "dist:linux": "pnpm dist:prepare && pnpm --filter @eyamba/desktop dist:linux",
+    "dist:smoke": "node scripts/smoke-packaged.mjs",
+    "docs:guide": "node scripts/docs/build-guide.mjs",
+    "docs:guide:capture": "node scripts/docs/build-guide.mjs --capture"
   },
   "devDependencies": {
     "typescript": "^5.9.0",

@@ -2,15 +2,17 @@ import React, { useEffect, useState } from 'react';
 import { useSlice } from '../lib/store.js';
 import { SlideRenderer } from './SlideRenderer.js';
 import { DEFAULT_THEME, type Display, type ProjectionState, type Theme } from '@eyamba/shared';
+import { useT } from '../i18n/index.js';
 
 /**
  * Fenêtre de sortie plein écran. Le rôle vient de l'état `displays` (salle, retour scène, aperçu, secondaire).
  * Si le service local tombe, la dernière diapositive reçue reste affichée (aucune page d'erreur à l'écran).
  */
 export function OutputPage({ displayId }: { displayId: string }) {
+  const { t } = useT();
   const displays = useSlice<Display[]>('displays'); const projection = useSlice<ProjectionState>('projection'); const themes = useSlice<Theme[]>('themes'); const church = useSlice<{ logoAssetId?: string | null }>('church');
   const role = displays?.find((d) => d.id === displayId)?.role ?? (displayId.startsWith('role:') ? displayId.slice(5) : 'audience');
-  useEffect(() => { document.body.style.background = '#000'; document.body.style.cursor = 'none'; document.title = `Eyambastudio — sortie ${role}`; }, [role]);
+  useEffect(() => { document.body.style.background = '#000'; document.body.style.cursor = 'none'; document.title = t('projection.output.title', { role: t(`settings.displays.role.${role}`) }); }, [role, t]);
   if (!projection) return <div style={{ background: '#000', height: '100vh' }} />;
   const theme = themes?.find((t) => t.id === projection.themeId) ?? DEFAULT_THEME;
   const logoUrl = church?.logoAssetId ? `/api/v1/media/${church.logoAssetId}/file` : null;
@@ -28,6 +30,7 @@ export function AspectBox({ aspect, custom, children }: { aspect: '16:9' | '4:3'
 }
 
 function StageView({ projection }: { projection: ProjectionState }) {
+  const { t } = useT();
   const [now, setNow] = useState(new Date()); useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
   const live = projection.live; const lines = live.kind === 'song' ? live.lines : live.kind === 'verse' ? [live.text] : live.kind === 'text' ? live.body.split('\n') : live.kind === 'freetext' ? live.text.split('\n') : [];
   const cd = projection.stage.countdownEndsAt ? Math.max(0, Math.floor((new Date(projection.stage.countdownEndsAt).getTime() - now.getTime()) / 1000)) : null;
@@ -39,7 +42,7 @@ function StageView({ projection }: { projection: ProjectionState }) {
     </div>
     <div style={{ display: 'grid', gridTemplateRows: '1fr auto', gap: '2vh', minHeight: 0 }}>
       <div style={{ fontSize: '7vh', lineHeight: 1.2, overflow: 'hidden' }}>{lines.map((l, i) => <div key={i}>{l || ' '}</div>)}</div>
-      {projection.stage.nextLines.length > 0 && <div style={{ fontSize: '4.5vh', color: '#a7adb8', borderTop: '2px solid #333', paddingTop: '1vh' }}><div style={{ fontSize: '2.5vh', textTransform: 'uppercase', letterSpacing: '.1em' }}>Suite</div>{projection.stage.nextLines.map((l, i) => <div key={i}>{l}</div>)}</div>}
+      {projection.stage.nextLines.length > 0 && <div style={{ fontSize: '4.5vh', color: '#a7adb8', borderTop: '2px solid #333', paddingTop: '1vh' }}><div style={{ fontSize: '2.5vh', textTransform: 'uppercase', letterSpacing: '.1em' }}>{t('projection.stage.next')}</div>{projection.stage.nextLines.map((l, i) => <div key={i}>{l}</div>)}</div>}
     </div>
     {projection.stage.message && <div style={{ fontSize: '5vh', background: '#f2b84b', color: '#1a1400', padding: '1vh 2vw', borderRadius: '1vh', fontWeight: 700 }}>{projection.stage.message}</div>}
   </div>;

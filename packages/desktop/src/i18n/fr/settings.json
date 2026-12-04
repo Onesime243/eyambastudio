@@ -1,0 +1,34 @@
+{
+  "audit.title": "Journal d'audit (sans secrets)", "audit.date": "Date", "audit.action": "Action", "audit.target": "Cible", "audit.user": "Utilisateur", "audit.details": "Détails",
+
+  "backups.title": "Sauvegardes de la base", "backups.now": "Sauvegarder maintenant", "backups.created": "Sauvegarde créée : {file}",
+  "backups.file": "Fichier", "backups.date": "Date", "backups.size": "Taille", "backups.show": "Afficher",
+  "backups.restore.before": "Restauration : arrêter l'application, remplacer",
+  "backups.restore.middle": "dans le dossier de données par la sauvegarde (voir docs/06_sauvegarde_restauration.md). Les secrets restent chiffrés avec la clé du coffre (",
+  "backups.restore.after": "), à sauvegarder séparément et de façon sécurisée.",
+
+  "church.title": "Identité de l'église", "church.color": "Couleur principale", "church.logo": "Logo (depuis la bibliothèque médias)",
+  "church.logoHint": "Utilisé pour la diapositive « Logo » et l'incrustation.", "church.logoNone": "— aucun —", "church.interface": "Interface : {locale}",
+
+  "displays.title": "Écrans et moniteurs", "displays.identify": "Identifier les écrans", "displays.redetect": "Redétecter",
+  "displays.empty": "Aucun écran détecté. Lancez l'application de bureau (Electron) pour la détection automatique.",
+  "displays.col.screen": "Écran", "displays.col.resolution": "Résolution", "displays.col.state": "État", "displays.col.role": "Rôle",
+  "displays.internal": "intégré", "displays.connected": "Branché", "displays.disconnected": "Débranché", "displays.forget": "Oublier",
+  "displays.note": "Un seul écran « Salle » et un seul « Retour scène » à la fois. Les fenêtres de sortie s'ouvrent en plein écran sur l'écran choisi ; la projection salle est indépendante du programme vidéo diffusé.",
+  "displays.role.unassigned": "Non utilisé", "displays.role.audience": "Salle (projection)", "displays.role.stage": "Retour scène", "displays.role.preview": "Aperçu", "displays.role.secondary": "Sortie secondaire",
+
+  "network.title": "Accès réseau local", "network.operator": "Régie (ce poste) :", "network.phones": "Téléphones et autres postes (HTTPS) :",
+  "network.note": "Le service écoute sur toutes les interfaces en HTTPS avec un certificat local. Ne pas exposer ce port sur Internet (pas de redirection de port sur la box).",
+  "network.unavailable": "Informations réseau indisponibles (HTTPS local non démarré ?).",
+  "network.ca.title": "Certificat local (AC)", "network.ca.intro": "Les navigateurs mobiles exigent HTTPS pour accéder à la caméra. Deux options :",
+  "network.ca.option1": "Accepter l'avertissement de sécurité sur le téléphone à la première visite (Safari iOS : « Afficher les détails » → « Visiter ce site web »).",
+  "network.ca.option2.before": "Installer l'autorité locale sur les téléphones (sans avertissement) : fichier",
+  "network.ca.option2.middle": ", téléchargeable depuis", "network.ca.option2.after": " ; voir",
+  "network.hosts": "Hôtes couverts : {hosts}",
+
+  "users.title": "Comptes locaux", "users.saved": "Compte enregistré.",
+  "users.col.username": "Identifiant", "users.col.name": "Nom", "users.col.roles": "Rôles", "users.col.state": "État",
+  "users.disabled": "désactivé", "users.active": "actif", "users.enable": "Réactiver", "users.disable": "Désactiver",
+  "users.delete.confirm": "Supprimer le compte {username} ?", "users.edit": "Modifier le compte", "users.new": "Nouveau compte",
+  "users.username": "Identifiant", "users.displayName": "Nom affiché", "users.password.new": "Nouveau mot de passe (laisser vide pour conserver)", "users.password": "Mot de passe (10 caractères minimum)", "users.roles": "Rôles"
+}

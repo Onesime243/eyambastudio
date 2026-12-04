@@ -11,3 +11,8 @@ var/
 .env
 packages/desktop/release/
 coverage/
+# copie plate du serveur pour l'empaquetage (scripts/deploy-server.mjs)
+packages/desktop/staging/
+packages/desktop/build/icon.iconset/
+docs/guide/build/
+docs/guide/.print_*.html

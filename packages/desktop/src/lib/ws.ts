@@ -1,5 +1,6 @@
 import { store } from './store.js';
 import { getToken } from './api.js';
+import { t } from '../i18n/index.js';
 
 /**
  * Client WebSocket : reconnexion automatique, `hello` avec jeton, snapshot → magasin, événements → tranches,
@@ -57,7 +58,7 @@ class WsClient {
     const id = crypto.randomUUID();
     const msg = JSON.stringify({ type: 'cmd', id, name, payload, expectedRev: opts.expectedRev });
     return new Promise<R>((resolve, reject) => {
-      const timer = window.setTimeout(() => { this.pending.delete(id); reject(new CommandError('timeout', 'Pas de réponse du service local.')); }, opts.timeoutMs ?? 15000);
+      const timer = window.setTimeout(() => { this.pending.delete(id); reject(new CommandError('timeout', t('common.error.timeout'))); }, opts.timeoutMs ?? 15000);
       this.pending.set(id, { resolve: resolve as (v: unknown) => void, reject, msg, timer });
       if (this.ws?.readyState === WebSocket.OPEN) this.ws.send(msg);
     });

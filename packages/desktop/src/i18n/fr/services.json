@@ -85,5 +85,8 @@
 "run.notes": "Note",
 "run.warnings": "Avertissement",
 "back": "← Cultes",
-"field.type": "Type"
+"field.type": "Type",
+  "summary.bilingual": "(bilingue)",
+  "payload.ref.placeholder": "Jean 3:16-17",
+  "export.file": "culte"
 }

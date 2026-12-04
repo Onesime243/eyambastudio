@@ -104,5 +104,9 @@
   "error.noEdition": "Choisissez une édition principale installée.",
   "compare.missingA": "Absent de l'édition principale",
   "compare.missingB": "Absent de l'édition secondaire",
-  "compare.mapped": "correspondance appliquée"
+  "compare.mapped": "correspondance appliquée",
+  "action.openChapter": "Ouvrir le chapitre",
+  "side.scope": "Portée de la liste",
+  "side.shared": "partagé",
+  "import.editionIdPlaceholder": "ex. fr-lsg1910"
 }

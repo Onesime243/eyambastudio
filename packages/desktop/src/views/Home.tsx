@@ -13,7 +13,7 @@ export function HomeView() {
     { k: 'engine', ok: !!engine?.connected, detail: engine ? (engine.simulated ? t('common.status.simulated') : engine.engine) : '—' },
     { k: 'cameras', ok: cameras.some((c) => c.status === 'online'), detail: `${cameras.filter((c) => c.status === 'online').length}` },
     { k: 'destinations', ok: dests.some((d) => d.enabled && d.state !== 'unconfigured'), detail: `${dests.filter((d) => d.enabled).length}` },
-    { k: 'disk', ok: !!disk && disk.freeBytes > 20e9, detail: disk ? `${(disk.freeBytes / 1e9).toFixed(0)} Go libres` : '—' },
+    { k: 'disk', ok: !!disk && disk.freeBytes > 20e9, detail: disk ? t('common.home.diskFree', { gb: (disk.freeBytes / 1e9).toFixed(0) }) : '—' },
   ];
   const links = [['/services', 'services'], ['/bible', 'bible'], ['/songs', 'songs'], ['/cameras', 'cameras'], ['/control', 'control'], ['/broadcast', 'broadcast']] as const;
   return <div>

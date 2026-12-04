@@ -20,7 +20,7 @@ export function EngineTab() {
   useEffect(() => { if (data) setF({ kind: data.kind, host: data.host, port: data.port, autoConnect: data.autoConnect, password: '', clearPassword: false }); }, [data]);
   const canManage = session.permissions.has('settings.manage'); const canControl = session.permissions.has('scenes.control');
   const act = async (label: string, fn: () => Promise<unknown>, okMsg?: string) => { setBusy(label); try { await fn(); if (okMsg) toast(okMsg, 'ok'); reload(); } catch (e) { toast((e as Error).message, 'err'); } finally { setBusy(null); } };
-  const save = () => act('save', () => put('/engine/settings', { kind: f.kind, host: f.host, port: f.port, autoConnect: f.autoConnect, password: f.clearPassword ? null : (f.password || undefined) }), t('common.action.save'));
+  const save = () => act('save', () => put('/engine/settings', { kind: f.kind, host: f.host, port: f.port, autoConnect: f.autoConnect, password: f.clearPassword ? null : (f.password || undefined) }), t('common.saved'));
   return <div className="grid cols-2">
     <Panel title={t('engine.settings.title')}>
       {status?.simulated && <div className="engine-sim-banner" role="status">⚠ {t('common.status.simulated')} — {t('engine.simulatedBanner')}</div>}
@@ -61,7 +61,7 @@ export function EngineTab() {
           <dt>{t('engine.status.version')}</dt><dd>{status?.version ?? '—'}</dd>
           <dt>{t('engine.status.studioMode')}</dt><dd>{status?.studioMode ? t('engine.yes') : t('engine.no')}</dd>
           <dt>PGM / PVW</dt><dd>{status?.programScene ?? '—'} / {status?.previewScene ?? '—'}</dd>
-          <dt>{t('engine.status.stats')}</dt><dd>{status?.stats ? `CPU ${status.stats.cpu ?? '—'} % · ${status.stats.fps ?? '—'} i/s · ${t('engine.status.dropped')} ${status.stats.droppedFrames ?? 0} · ${status.stats.memoryMb ?? '—'} Mo` : '—'}</dd>
+          <dt>{t('engine.status.stats')}</dt><dd>{status?.stats ? `CPU ${status.stats.cpu ?? '—'} % · ${status.stats.fps ?? '—'} ${t('common.unit.fps')} · ${t('engine.status.dropped')} ${status.stats.droppedFrames ?? 0} · ${status.stats.memoryMb ?? '—'} ${t('common.unit.bytes').split('|')[2]}` : '—'}</dd>
         </dl>
         {status?.lastError && <p role="alert" className="small" style={{ color: 'var(--err)', marginTop: 8 }}>✖ {status.lastError}</p>}
       </Panel>

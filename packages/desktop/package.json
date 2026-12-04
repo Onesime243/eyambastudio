@@ -9,8 +9,15 @@
     "dev:web": "vite --port 8760 --strictPort",
     "build": "tsc -p tsconfig.electron.json && vite build",
     "typecheck": "tsc -p tsconfig.electron.json --noEmit && tsc -p tsconfig.json --noEmit",
-    "test": "vitest run",
-    "dist": "pnpm build && electron-builder --config electron-builder.yml"
+    "test": "vitest run --passWithNoTests",
+    "i18n:check": "node scripts/check-i18n.mjs",
+    "dist": "pnpm dist:prepare && pnpm dist:current",
+    "dist:prepare": "pnpm -w dist:prepare",
+    "dist:current": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --config electron-builder.yml --publish never",
+    "dist:mac": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --config electron-builder.yml --mac --publish never",
+    "dist:win": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --config electron-builder.yml --win --x64 --publish never",
+    "dist:linux": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --config electron-builder.yml --linux --publish never",
+    "dist:dir": "cross-env CSC_IDENTITY_AUTO_DISCOVERY=false electron-builder --config electron-builder.yml --dir --publish never"
   },
   "dependencies": {
     "@eyamba/shared": "workspace:*",

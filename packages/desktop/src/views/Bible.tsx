@@ -141,8 +141,8 @@ export function BibleView(_props: { id?: string; tab?: string }) {
             <span className="dim small">{t('bible.nav.rangeHint')}</span>
           </div>
           <div className="row wrap" style={{ marginBottom: 8 }}>
-            <Button variant="primary" onClick={() => previewSel(false)} disabled={!sel || !canProject} title="Entrée">{t('bible.action.preview')}</Button>
-            <Button variant="live" onClick={() => previewSel(true)} disabled={!sel || !canProject} title="Ctrl/Cmd+Entrée">{t('bible.action.project')} ▶</Button>
+            <Button variant="primary" onClick={() => previewSel(false)} disabled={!sel || !canProject} title={t('common.key.enter')}>{t('bible.action.preview')}</Button>
+            <Button variant="live" onClick={() => previewSel(true)} disabled={!sel || !canProject} title={t('common.key.ctrlEnter')}>{t('bible.action.project')} ▶</Button>
             <Button onClick={() => void step('prev')} disabled={!last || !canProject} title="←">◀ {t('bible.action.prev')}</Button>
             <Button onClick={() => void step('next')} disabled={!last || !canProject} title="→">{t('bible.action.next')} ▶</Button>
             <Button onClick={() => void addFavorite()} disabled={!sel}>☆ {t('bible.action.favorite')}</Button>

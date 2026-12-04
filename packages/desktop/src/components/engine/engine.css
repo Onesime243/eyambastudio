@@ -1,9 +1,10 @@
 /* Styles du moteur média, des scènes, de l'audio, de l'enregistrement et de la vue Régie (§11). */
 .scene-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
-.scene-tile { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 64px; padding: 8px 10px; text-align: left; background: var(--bg-2); border: 2px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; color: var(--fg); }
+.scene-tile { position: relative; display: flex; flex-direction: column; gap: 4px; min-height: 64px; padding: 8px 10px; text-align: left; background: var(--bg-2); border: 2px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; color: var(--fg); transition: background .12s, border-color .12s, transform .08s; }
+.scene-tile:active { transform: scale(.985); }
 .scene-tile:hover { border-color: var(--border-strong); background: var(--bg-3); }
 .scene-tile:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 1px; }
-.scene-tile.pvw { border-color: var(--preview); } .scene-tile.pgm { border-color: var(--live); background: #2a1716; }
+.scene-tile.pvw { border-color: var(--preview); } .scene-tile.pgm { border-color: var(--live); background: color-mix(in srgb, var(--live) 14%, var(--bg-2)); }
 .scene-tile .scene-name { font-weight: 650; line-height: 1.2; } .scene-tile .scene-preset { font-size: 11px; color: var(--fg-dim); }
 .scene-tile .scene-keys { position: absolute; top: 6px; right: 6px; display: flex; gap: 4px; align-items: center; }
 .scene-tile .scene-state { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; padding: 1px 5px; border-radius: 3px; }
@@ -12,7 +13,7 @@
 
 /* Vumètre horizontal avec graduations -40 / -20 / -6 / 0 dB et valeur textuelle (jamais la couleur seule). */
 .vu { display: grid; grid-template-columns: 1fr 64px; gap: 8px; align-items: center; }
-.vu-track { position: relative; height: 14px; background: #0a0c0f; border: 1px solid var(--border-strong); border-radius: 3px; overflow: hidden; }
+.vu-track { position: relative; height: 14px; background: #0a0c0f; color-scheme: dark; border: 1px solid var(--border-strong); border-radius: 3px; overflow: hidden; }
 .vu-fill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #2fa866 0%, #2fa866 66%, #e0b43a 66%, #e0b43a 90%, #e5322d 90%, #e5322d 100%); transition: width 80ms linear; }
 .vu-fill.muted { background: #3a3f47; }
 .vu-ticks { position: absolute; inset: 0; pointer-events: none; }
@@ -24,13 +25,13 @@
 /* Tranches audio */
 .audio-strips { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
 .audio-strip { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
-.audio-strip.muted { border-color: #6b2b2b; }
+.audio-strip.muted { border-color: var(--err); }
 .audio-strip .strip-head { display: flex; align-items: center; gap: 8px; } .audio-strip .strip-head .name { font-weight: 650; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .audio-strip .strip-row { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--fg-muted); }
 .audio-strip .strip-row label { display: flex; align-items: center; gap: 4px; cursor: pointer; }
 .audio-strip input[type="range"] { flex: 1; min-width: 60px; padding: 0; }
 .audio-strip input[type="number"] { width: 70px; padding: 3px 6px; }
-.audio-strip .btn.mute.on { background: #3a1b1b; border-color: #ff5c5c; color: #ffb3b3; font-weight: 700; }
+.audio-strip .btn.mute.on { background: var(--err-soft); border-color: var(--err); color: var(--err); font-weight: 700; }
 
 /* Enregistrement */
 .rec-state { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 18px; }
@@ -52,6 +53,6 @@
 .multiview { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .multiview iframe { width: 100%; aspect-ratio: 16 / 9; border: 1px solid var(--border-strong); background: #000; border-radius: 4px; }
 .multiview .cam-cell { position: relative; } .multiview .cam-cell .tag { position: absolute; top: 4px; left: 6px; font-size: 10px; background: rgba(0,0,0,.65); padding: 1px 5px; border-radius: 3px; }
-.engine-sim-banner { border: 2px dashed #d8a8ff; color: #d8a8ff; padding: 8px 12px; border-radius: var(--radius-sm); font-weight: 700; letter-spacing: .04em; }
+.engine-sim-banner { border: 2px dashed var(--sim); color: var(--sim); background: var(--sim-soft); padding: 8px 12px; border-radius: var(--radius-sm); font-weight: 700; letter-spacing: .04em; }
 .kv { display: grid; grid-template-columns: max-content 1fr; gap: 4px 12px; font-size: 13px; } .kv dt { color: var(--fg-muted); } .kv dd { margin: 0; font-family: var(--mono); }
 .rec-table td.actions { white-space: nowrap; }

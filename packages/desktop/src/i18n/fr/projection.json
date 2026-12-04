@@ -1,0 +1,7 @@
+{
+  "go": "GO", "blank": "Noir", "clear": "Effacer", "logo": "Logo", "undo": "Annuler",
+  "lock": "Verrou", "locked": "Verrouillé", "outputLocked": "Sortie verrouillée", "theme": "Thème",
+  "key.go": "Espace / F5", "key.undo": "Ctrl/Cmd+Maj+Z",
+  "stage.next": "Suite",
+  "output.title": "Eyambastudio — sortie {role}"
+}

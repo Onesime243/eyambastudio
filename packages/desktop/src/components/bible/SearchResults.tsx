@@ -28,7 +28,7 @@ export function SearchResults({ query, data, editions, onOpen, onPreview, onProj
       {data.results.map((h: SearchHit) => <div key={`${h.editionId}-${h.bookId}-${h.chapter}-${h.verse}`} className="list-item" style={{ alignItems: 'flex-start' }} onDoubleClick={() => onOpen(h)}>
         <div className="grow"><div className="row" style={{ gap: 6 }}><strong>{h.reference}</strong><span className="pill">{abbr(h.editionId)}</span></div><div><Highlighted marked={h.marked} /></div></div>
         <div className="row" style={{ gap: 4 }}>
-          <Button size="sm" onClick={() => onOpen(h)} title="Ouvrir le chapitre">↗</Button>
+          <Button size="sm" onClick={() => onOpen(h)} title={t('bible.action.openChapter')} aria-label={t('bible.action.openChapter')}>↗</Button>
           <Button size="sm" onClick={() => onPreview(h.editionId, h.reference)}>{t('bible.action.preview')}</Button>
           <Button size="sm" variant="live" onClick={() => onProject(h.editionId, h.reference)}>{t('bible.action.project')}</Button>
         </div>

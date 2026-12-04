@@ -58,7 +58,7 @@ export function SongLive({ song, serviceId }: { song: SongDetail; serviceId?: st
       <select value={translationId} onChange={(e) => setTranslationId(e.target.value)} style={{ width: 'auto' }} aria-label={t('songs.bilingual')} disabled={!song.translations.length}><option value="">{t('songs.bilingual.none')}</option>{song.translations.map((x) => <option key={x.id} value={x.id}>{t('songs.bilingual')} : {x.title} ({x.language})</option>)}</select>
       <Button onClick={() => isCurrent ? cmd('songs.prev', {}) : project(0)} title="← / PageUp">◀ {t('songs.prev')}</Button>
       <Button onClick={() => isCurrent ? cmd('songs.next', {}) : project(0)} title="→ / PageDown">{t('songs.next')} ▶</Button>
-      <Button variant="primary" onClick={() => project(Math.max(selected, 0), true)} title="Entrée">{t('songs.project')} ▶</Button>
+      <Button variant="primary" onClick={() => project(Math.max(selected, 0), true)} title={t('common.key.enter')}>{t('songs.project')} ▶</Button>
     </span>}>
       <div className="row wrap" style={{ marginBottom: 8 }}>{sections.map((s, i) => <Button key={s.label} size="sm" onClick={() => project(s.index)} className={slides[selected]?.sectionLabel === s.label ? 'primary' : ''}>{i < 9 && <span className="kbd">{i + 1}</span>} {s.label}</Button>)}</div>
       <div className="grid cols-4" style={{ gap: 8 }}>

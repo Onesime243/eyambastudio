@@ -33,9 +33,9 @@ export function Playlists() {
         {current.songIds.length === 0 ? <div className="empty" style={{ marginTop: 8 }}>{t('songs.playlist.empty')}</div> : <div className="list" style={{ marginTop: 8 }}>
           {current.songIds.map((id, i) => { const s = byId.get(id); return <div key={`${id}-${i}`} className="list-item" onClick={() => navigate(`/songs/${id}`)}>
             <span className="pill">{i + 1}</span><span className="grow">{s?.title ?? id}<span className="dim small"> {s?.author ? `· ${s.author}` : ''}</span></span>
-            <Button size="sm" className="icon" variant="ghost" onClick={(e) => { e.stopPropagation(); move(current, i, -1); }} disabled={i === 0} aria-label="↑">↑</Button>
-            <Button size="sm" className="icon" variant="ghost" onClick={(e) => { e.stopPropagation(); move(current, i, 1); }} disabled={i === current.songIds.length - 1} aria-label="↓">↓</Button>
-            <Button size="sm" className="icon" variant="ghost" onClick={(e) => { e.stopPropagation(); void save(current, { songIds: current.songIds.filter((_, k) => k !== i) }); }} aria-label="✕">✕</Button>
+            <Button size="sm" className="icon" variant="ghost" onClick={(e) => { e.stopPropagation(); move(current, i, -1); }} disabled={i === 0} aria-label={t('songs.section.up')} title={t('songs.section.up')}>↑</Button>
+            <Button size="sm" className="icon" variant="ghost" onClick={(e) => { e.stopPropagation(); move(current, i, 1); }} disabled={i === current.songIds.length - 1} aria-label={t('songs.section.down')} title={t('songs.section.down')}>↓</Button>
+            <Button size="sm" className="icon" variant="ghost" onClick={(e) => { e.stopPropagation(); void save(current, { songIds: current.songIds.filter((_, k) => k !== i) }); }} aria-label={t('songs.section.remove')} title={t('songs.section.remove')}>✕</Button>
           </div>; })}
         </div>}
       </>}
@@ -52,7 +52,7 @@ export function UsageReport() {
   return <Panel title={t('songs.usage.title')} actions={<span className="row">
     <label className="row small">{t('songs.usage.from')} <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} style={{ width: 'auto' }} /></label>
     <label className="row small">{t('songs.usage.to')} <input type="date" value={to} onChange={(e) => setTo(e.target.value)} style={{ width: 'auto' }} /></label>
-    <Button variant="primary" size="sm" onClick={() => downloadFile(`/songs/usage/export?from=${from}&to=${to}`, `utilisations-chants-${from}-${to}.csv`).catch((e) => toast((e as Error).message, 'err'))}>{t('songs.usage.export')}</Button>
+    <Button variant="primary" size="sm" onClick={() => downloadFile(`/songs/usage/export?from=${from}&to=${to}`, `${t('songs.usage.file')}-${from}-${to}.csv`).catch((e) => toast((e as Error).message, 'err'))}>{t('songs.usage.export')}</Button>
   </span>}>
     {rows.data?.length === 0 ? <div className="empty">{t('songs.usage.none')}</div> : <table className="tbl"><thead><tr><th>{t('songs.usage.date')}</th><th>{t('songs.meta.title')}</th><th>{t('songs.meta.author')}</th><th>{t('songs.meta.license')}</th><th>{t('songs.usage.context')}</th><th>{t('songs.usage.service')}</th></tr></thead>
       <tbody>{(rows.data ?? []).map((r, i) => <tr key={i}><td className="mono small">{r.at.replace('T', ' ').slice(0, 16)}</td><td>{r.title}</td><td>{r.author ?? ''}</td><td>{r.licenseNumber ?? <span className="dim">—</span>}</td><td><span className="pill">{r.context}</span></td><td>{r.serviceTitle ?? ''}</td></tr>)}</tbody></table>}

@@ -1,0 +1,94 @@
+# Installateurs Eyambastudio : DMG/ZIP macOS (arm64 + x64) et NSIS Windows (x64).
+# Déclenché par un tag `v*` (publication GitHub Release) ou manuellement (artefacts seulement).
+# Aucune signature ni notarisation (CSC_IDENTITY_AUTO_DISCOVERY=false) : voir docs/installation.md.
+name: Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+  ELECTRON_BUILDER_CACHE: ${{ github.workspace }}/.cache/electron-builder
+  ELECTRON_CACHE: ${{ github.workspace }}/.cache/electron
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, name: macOS (DMG arm64 + x64), script: 'dist:mac', unpacked: 'mac-arm64' }
+          - { os: windows-latest, name: Windows (NSIS x64), script: 'dist:win', unpacked: 'win-unpacked' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: pnpm }
+      - name: Cache Electron
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: electron-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm install --frozen-lockfile
+      - name: Tests rapides (typage)
+        run: pnpm -r typecheck
+      - name: Construction des paquets et copie plate du serveur
+        run: pnpm dist:prepare
+      - name: Vérification de l'icône (régénérée si absente)
+        shell: bash
+        run: test -f packages/desktop/build/icon.ico -a -f packages/desktop/build/icon.icns || node scripts/make-icons.mjs
+      - name: electron-builder (${{ matrix.script }})
+        run: pnpm --filter @eyamba/desktop ${{ matrix.script }}
+      - name: Test fumée de l'application empaquetée
+        run: node scripts/smoke-packaged.mjs
+        env:
+          EYAMBA_SMOKE_HTTP: '8890'
+          EYAMBA_SMOKE_HTTPS: '8891'
+          EYAMBA_SMOKE_RTMP: '19460'
+      - name: Liste des artefacts
+        shell: bash
+        run: ls -la packages/desktop/release | grep -Ev 'unpacked|^d' || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eyambastudio-${{ runner.os }}
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            packages/desktop/release/*.dmg
+            packages/desktop/release/*.zip
+            packages/desktop/release/*.exe
+            packages/desktop/release/*.blockmap
+            packages/desktop/release/latest*.yml
+
+  release:
+    name: Publication GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: artefacts, merge-multiple: true }
+      - name: Sommes de contrôle
+        shell: bash
+        run: cd artefacts && sha256sum *.dmg *.zip *.exe > SHA256SUMS.txt && cat SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Eyambastudio ${{ github.ref_name }}
+          generate_release_notes: true
+          prerelease: ${{ contains(github.ref_name, '-') }}
+          files: |
+            artefacts/*.dmg
+            artefacts/*.zip
+            artefacts/*.exe
+            artefacts/*.blockmap
+            artefacts/latest*.yml
+            artefacts/SHA256SUMS.txt
+          body: |
+            Installateurs non signés : macOS → clic droit sur l'application → **Ouvrir** (ou Réglages Système → Confidentialité et sécurité → **Ouvrir quand même**) ; Windows → SmartScreen « Informations complémentaires » → **Exécuter quand même**. Détails : `docs/installation.md`.

@@ -15,7 +15,7 @@ export function MediaUpload({ onDone }: { onDone?: () => void }) {
   };
   return <Panel title={t('media.upload')}>
     <div className="col">
-      <Field label={t('media.tags')}><input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="fond, annonce, noël…" /></Field>
+      <Field label={t('media.tags')}><input value={tags} onChange={(e) => setTags(e.target.value)} placeholder={t('media.tags.placeholder')} /></Field>
       <div className="empty" onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); void send(e.dataTransfer.files); }} onClick={() => ref.current?.click()} role="button" tabIndex={0} onKeyDown={(e) => { if (e.key === 'Enter') ref.current?.click(); }} style={{ borderColor: over ? 'var(--accent)' : undefined, cursor: 'pointer' }}>
         {busy ? t('media.uploading', { n: busy }) : t('media.drop')}
         <div style={{ marginTop: 8 }}><Button size="sm" disabled={!!busy} onClick={(e) => { e.stopPropagation(); ref.current?.click(); }}>{t('media.choose')}</Button></div>

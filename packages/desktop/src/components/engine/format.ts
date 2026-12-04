@@ -1,7 +1,9 @@
-/** Formats lisibles pour la régie : octets, durées, horodatages. */
+import { t } from '../../i18n/index.js';
+
+/** Formats lisibles pour la régie : octets, durées, horodatages. Les unités d'octets suivent la langue de l'interface. */
 export function formatBytes(n: number | null | undefined): string {
   if (n === null || n === undefined || !Number.isFinite(n)) return '—';
-  const units = ['o', 'Ko', 'Mo', 'Go', 'To']; let v = n; let i = 0;
+  const units = t('common.unit.bytes').split('|'); let v = n; let i = 0;
   while (v >= 1024 && i < units.length - 1) { v /= 1024; i++; }
   return `${v < 10 && i > 0 ? v.toFixed(1) : Math.round(v)} ${units[i]}`;
 }

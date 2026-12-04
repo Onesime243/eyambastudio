@@ -27,11 +27,31 @@ Données de démonstration (mode développeur, comptes `admin` / `demo-admin-202
 ```bash
 pnpm demo:seed
 ```
-Construction complète et installateurs (après validation) : `pnpm build` puis `pnpm --filter @eyamba/desktop dist`.
+Construction complète : `pnpm build`. Installateurs : voir la section « Installateurs » ci-dessous.
 
 Variables d'environnement : `EYAMBA_MODE` (`dev`|`prod`, défaut `prod`), `EYAMBA_DATA_DIR`, `EYAMBA_HTTP_PORT` (8750), `EYAMBA_HTTPS_PORT` (8751), `EYAMBA_RTMP_PORT` (1935), `EYAMBA_KEYCHAIN=1` (clé du coffre dans le trousseau macOS), `EYAMBA_LOG_LEVEL`. Exemple sans secret : `.env.example`.
 
 Dossier de données (par défaut) : macOS `~/Library/Application Support/Eyambastudio`, Windows `%APPDATA%\Eyambastudio`, Linux `~/.local/share/eyambastudio` : base SQLite, coffre, certificats, médias, enregistrements, sauvegardes, journaux.
+
+## Installateurs
+Versions installables, sans Node.js à installer (le service local tourne avec le Node intégré à Electron) : image disque **DMG** macOS (Apple Silicon `mac-arm64` et Intel `mac-x64`) et installateur **NSIS** Windows 64 bits. Ils sont produits sans signature ni notarisation : au premier lancement, macOS exige **clic droit → Ouvrir** (macOS 15 : Réglages Système → Confidentialité et sécurité → *Ouvrir quand même*) et Windows SmartScreen **Informations complémentaires → Exécuter quand même**. Procédure complète, pare-feu, dossier de données, OBS/FFmpeg, désinstallation : `docs/installation.md`.
+```bash
+pnpm dist:prepare   # build de tous les paquets + copie plate du serveur (packages/desktop/staging/server)
+pnpm dist:mac       # DMG + ZIP arm64 et x64 dans packages/desktop/release/ (macOS uniquement)
+pnpm dist:win       # installateur NSIS x64 (sous Windows ; sinon par GitHub Actions)
+pnpm dist:smoke     # test fumée de l'application empaquetée
+```
+L'installateur Windows est construit par le workflow `.github/workflows/release.yml` (exécuteur `windows-latest`) : un tag `vX.Y.Z` publie une *Release* GitHub avec les DMG, ZIP, `.exe` et `SHA256SUMS.txt` ; le lancement manuel du workflow produit des artefacts seulement.
+
+## Documentation et guides illustrés
+Guides complets avec captures d'écran, sommaire et signets cliquables : `docs/guide/Eyambastudio_Guide_FR.pdf` (français) et `docs/guide/Eyambastudio_Guide_EN.pdf` (English). Sources Markdown dans `docs/guide/`, régénération (captures via Electron, PDF via `printToPDF`) :
+```bash
+pnpm docs:guide:capture   # avec le service (8750) et l'interface (8760) démarrés sur les données de démonstration
+```
+L'interface est bilingue **français / anglais** (bouton FR/EN, `Paramètres → Apparence`) et propose un **thème sombre** et un **thème clair** (bouton ☾/☀). Contrôle des traductions : `pnpm --filter @eyamba/desktop i18n:check`.
+
+## À propos
+Eyambastudio est développé pour aider les églises à faibles revenus à bien faire leurs cultes. Conçu par **Mission Charismatique Les Affranchis — Mica Church**. Développé par **Onesime Mbulayi**. Page *Paramètres → À propos* dans l'application.
 
 ## Structure
 - `packages/shared` : types, rôles/permissions, contrat WebSocket, livres bibliques et analyse de références.
