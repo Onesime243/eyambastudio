@@ -86,7 +86,9 @@ describe('recordings (moteur simulé)', () => {
     if (!ctx.state.get<RecordingState>('recording')!.ffmpeg.available) { expect(r.statusCode).toBe(409); expect(r.json().error.code).toBe('ffmpeg_missing'); } else expect(r.statusCode).toBe(200);
     const put = await app.inject({ method: 'PUT', url: '/api/v1/recordings/settings', headers: auth, payload: { quality: 'medium', remuxToMp4: false, ffmpegPath: '/chemin/inexistant/ffmpeg' } });
     expect(put.statusCode).toBe(200); expect(put.json().quality).toBe('medium'); expect(put.json().ffmpeg.available).toBe(false);
-    const bad = await app.inject({ method: 'PUT', url: '/api/v1/recordings/settings', headers: auth, payload: { directory: '/dev/null/impossible' } }); expect(bad.statusCode).toBe(400);
+    // Dossier impossible sur tous les systèmes : un chemin sous un fichier existant (« /dev/null » est un simple nom de dossier sous Windows).
+    const blocker = path.join(dir, 'fichier-bloquant'); fs.writeFileSync(blocker, '');
+    const bad = await app.inject({ method: 'PUT', url: '/api/v1/recordings/settings', headers: auth, payload: { directory: path.join(blocker, 'impossible') } }); expect(bad.statusCode).toBe(400);
   });
   it('récupération après incident : un enregistrement laissé « recording » passe en « stopped » avec la taille réelle', async () => {
     const orphan = path.join(dir, 'recordings', 'Culte_2026-01-01_0900.mkv'); fs.writeFileSync(orphan, Buffer.alloc(12345));
