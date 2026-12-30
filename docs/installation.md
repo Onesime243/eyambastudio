@@ -38,6 +38,10 @@ L'archive `Eyambastudio-<version>-mac-<arch>.zip` contient la même application,
 4. **Pare-feu Windows** : au premier lancement, Windows demande si Eyambastudio peut communiquer sur les réseaux **privés** : cochez *Réseaux privés* et validez. Sans cette autorisation, les téléphones-caméras ne joignent pas la régie (ports 8751 HTTPS et 1935 RTMP). Si la question n'est pas apparue : *Paramètres → Confidentialité et sécurité → Pare-feu Windows → Autoriser une application via le pare-feu → Modifier les paramètres → Autoriser une autre application* et choisissez `Eyambastudio.exe`. Le réseau de l'église doit être déclaré « privé » dans Windows, pas « public ».
 5. Les permissions de fichiers Unix (`host.token`, `vault.key` en mode 0600) n'existent pas sous Windows : ces fichiers sont protégés par les ACL du profil utilisateur (`%APPDATA%`), accessibles uniquement à votre compte Windows. Le trousseau macOS n'est pas disponible : la clé du coffre est toujours le fichier `vault.key`.
 
+## Identifiant ou mot de passe oublié
+
+Sur l'écran de connexion, le lien **Mot de passe oublié ? Créer un compte** ouvre la récupération de compte. Elle fonctionne uniquement dans l'application installée sur l'ordinateur de régie (le poste détient le jeton hôte `host.token` de son dossier de données) ; depuis un navigateur du réseau, elle est refusée. On y voit la liste des comptes et leurs rôles, on réinitialise un mot de passe (10 caractères minimum) ou on crée un nouvel administrateur. Chaque opération est consignée dans le journal d'audit (auteur « Poste de régie »). Protégez donc la session de l'ordinateur de régie (verrouillage, compte utilisateur dédié) : qui y a accès contrôle l'application.
+
 ## 4. Ports utilisés
 
 | Port | Protocole | Usage | Exposition |

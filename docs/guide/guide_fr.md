@@ -4,7 +4,7 @@
 # Eyambastudio
 <div class="sub">Guide complet de la régie audiovisuelle pour églises — projection, caméras, régie vidéo, enregistrement et diffusion</div>
 
-<div class="meta">Version 0.1 · Décembre 2026 · Application conçue par Mission Charismatique Les Affranchis (Mica Church) · Développée par Onesime Mbulayi · Licence AGPL-3.0</div>
+<div class="meta">Version 0.2 · Décembre 2026 · Application conçue par Mission Charismatique Les Affranchis (Mica Church) · Développée par Onesime Mbulayi · Licence AGPL-3.0</div>
 </div>
 
 <div class="toc" markdown="1">
@@ -76,7 +76,21 @@ Au premier lancement, un assistant demande le **nom de l'église**, la **langue*
 ![Écran de connexion](img/fr/01_connexion.png)
 *L'écran de connexion. Le sélecteur de langue est en haut à droite.*
 
-Ensuite, chaque bénévole se connecte avec son compte local. Les comptes sont créés par un administrateur (voir le chapitre Paramètres).
+Ensuite, chaque bénévole se connecte avec son compte local. Les comptes sont créés par un administrateur (voir le chapitre Paramètres). L'identifiant est celui choisi à la création du compte : ce n'est **pas** une adresse e-mail.
+
+### Mot de passe oublié, identifiant perdu
+
+Le lien **Mot de passe oublié ? Créer un compte**, sous le bouton de connexion, ouvre la récupération de compte. Elle n'est possible que depuis l'application installée sur l'ordinateur de régie (pas depuis un téléphone ni un autre PC du réseau) : qui a accès à cet ordinateur a déjà accès aux données.
+
+![Récupération de compte](img/fr/01b_recuperation.png)
+*La récupération de compte : liste des comptes existants, réinitialisation ou création d'un administrateur.*
+
+1. La liste des **comptes existants** s'affiche avec leurs rôles : vous retrouvez l'identifiant oublié.
+2. **Réinitialiser le mot de passe** : saisissez deux fois un nouveau mot de passe (10 caractères minimum). Les sessions ouvertes de ce compte sont fermées.
+3. **Créer un compte administrateur** : si aucun compte ne convient, créez-en un nouveau avec tous les droits.
+4. L'identifiant est reporté dans le formulaire de connexion : entrez le nouveau mot de passe.
+
+Chaque récupération est consignée dans *Paramètres → Journal* (auteur « Poste de régie »).
 
 > **Version de démonstration.** En mode développeur, `pnpm demo:seed` crée une église fictive avec les comptes `admin` / `demo-admin-2026`, `projection` / `demo-projection` et `video` / `demo-video-2026`. Ces comptes n'existent pas dans une installation normale.
 
@@ -342,7 +356,7 @@ OBS envoie **un seul flux** vers l'ingest local d'Eyambastudio ; FFmpeg relaie e
 | OBS injoignable | OBS lancé, serveur WebSocket activé, port 4455, mot de passe |
 | « FFmpeg introuvable » | Installer FFmpeg ou indiquer son chemin dans *Paramètres → Moteur vidéo*, puis *Détecter à nouveau* |
 | Destination en erreur | URL et clé, OBS envoie bien vers l'ingest, connexion Internet |
-| Mot de passe administrateur oublié | Un autre administrateur peut le réinitialiser ; sinon, restaurer une sauvegarde |
+| Mot de passe ou identifiant oublié | Lien « Mot de passe oublié ? » sur l'écran de connexion, depuis l'ordinateur de régie (chapitre 3) |
 
 ## 14. Sécurité et données
 

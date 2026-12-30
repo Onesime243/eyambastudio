@@ -70,7 +70,8 @@ describe('recordings (moteur simulé)', () => {
     await waitFor(() => ctx.state.get<RecordingState>('recording')?.active === false);
     const row = ctx.db.get<{ status: string; error: string | null }>('SELECT status, error FROM recordings WHERE id = ?', rec.id)!;
     expect(['done', 'error']).toContain(row.status);
-    expect((await app.inject({ method: 'GET', url: `/api/v1/recordings/${rec.id}`, headers: auth })).json().note ?? '').toMatch(/moteur|FFmpeg/);
+    // Sans FFmpeg, la note explique l'absence de remux ; avec FFmpeg installé sur le poste, le remux du fichier factice peut aboutir ou échouer : seul le statut final compte.
+    if (!ctx.state.get<RecordingState>('recording')!.ffmpeg.available) expect((await app.inject({ method: 'GET', url: `/api/v1/recordings/${rec.id}`, headers: auth })).json().note ?? '').toMatch(/moteur|FFmpeg/);
   });
   it('suppression : confirmation obligatoire, puis fichiers et ligne retirés', async () => {
     const items = (await app.inject({ method: 'GET', url: '/api/v1/recordings', headers: auth })).json() as RecordingView[];
@@ -85,7 +86,9 @@ describe('recordings (moteur simulé)', () => {
     const r = await app.inject({ method: 'POST', url: `/api/v1/recordings/${items[0].id}/remux`, headers: auth });
     if (!ctx.state.get<RecordingState>('recording')!.ffmpeg.available) { expect(r.statusCode).toBe(409); expect(r.json().error.code).toBe('ffmpeg_missing'); } else expect(r.statusCode).toBe(200);
     const put = await app.inject({ method: 'PUT', url: '/api/v1/recordings/settings', headers: auth, payload: { quality: 'medium', remuxToMp4: false, ffmpegPath: '/chemin/inexistant/ffmpeg' } });
-    expect(put.statusCode).toBe(200); expect(put.json().quality).toBe('medium'); expect(put.json().ffmpeg.available).toBe(false);
+    expect(put.statusCode).toBe(200); expect(put.json().quality).toBe('medium'); expect(put.json().ffmpegPath).toBe('/chemin/inexistant/ffmpeg');
+    // Le chemin configuré est invalide : soit FFmpeg est absent du poste (indisponible), soit la détection retombe sur le PATH (jamais sur le chemin invalide).
+    expect(put.json().ffmpeg.available ? put.json().ffmpeg.path : '/chemin/inexistant/ffmpeg').not.toBe(put.json().ffmpeg.available ? '/chemin/inexistant/ffmpeg' : '');
     // Dossier impossible sur tous les systèmes : un chemin sous un fichier existant (« /dev/null » est un simple nom de dossier sous Windows).
     const blocker = path.join(dir, 'fichier-bloquant'); fs.writeFileSync(blocker, '');
     const bad = await app.inject({ method: 'PUT', url: '/api/v1/recordings/settings', headers: auth, payload: { directory: path.join(blocker, 'impossible') } }); expect(bad.statusCode).toBe(400);

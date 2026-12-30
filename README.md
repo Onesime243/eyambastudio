@@ -50,6 +50,9 @@ pnpm docs:guide:capture   # avec le service (8750) et l'interface (8760) démarr
 ```
 L'interface est bilingue **français / anglais** (bouton FR/EN, `Paramètres → Apparence`) et propose un **thème sombre** et un **thème clair** (bouton ☾/☀). Contrôle des traductions : `pnpm --filter @eyamba/desktop i18n:check`.
 
+## Comptes, identifiant et mot de passe
+Les comptes sont locaux (pas d'adresse e-mail). Identifiant ou mot de passe oublié : lien **Mot de passe oublié ? Créer un compte** sur l'écran de connexion, disponible uniquement dans l'application installée sur l'ordinateur de régie (jeton hôte), journalisé.
+
 ## À propos
 Eyambastudio est développé pour aider les églises à faibles revenus à bien faire leurs cultes. Conçu par **Mission Charismatique Les Affranchis — Mica Church**. Développé par **Onesime Mbulayi**. Page *Paramètres → À propos* dans l'application.
 

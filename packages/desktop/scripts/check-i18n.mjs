@@ -20,7 +20,7 @@ const LOCALES = ['fr', 'en'];
 
 /** Préfixes autorisés pour les appels dynamiques t(`prefix${expr}`) : le préfixe doit exister dans les dictionnaires. */
 const DYNAMIC_PREFIXES = [
-  'common.role.', 'common.nav.', 'common.status.', 'common.home.check.', 'common.settings.tab.',
+  'common.role.', 'common.nav.', 'common.auth.feature.', 'common.status.', 'common.home.check.', 'common.settings.tab.',
   'engine.scenes.preset.', 'cameras.kind.', 'cameras.status.', 'broadcast.platform.', 'broadcast.orientation.', 'broadcast.relay.mode.',
   'media.kind.', 'recordings.status.', 'services.type.', 'services.status.', 'songs.kind.', 'songs.rights.', 'songs.',
   'bible.nav.', 'bible.edition.', 'settings.displays.role.',

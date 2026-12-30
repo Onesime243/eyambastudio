@@ -137,3 +137,31 @@ a.btn { text-decoration: none; }
 .panel-head { flex-wrap: wrap; }
 .panel-head > h2 { white-space: nowrap; flex: 1 1 auto; }
 .list-item > .grow { overflow: hidden; }
+
+/* Écrans sans session : connexion et première configuration */
+.auth-layout { display: grid; grid-template-columns: minmax(320px, 5fr) minmax(420px, 6fr); height: 100%; }
+.auth-brand { position: relative; overflow: hidden; display: flex; align-items: center; padding: 48px; color: #f4f1ea; background: radial-gradient(circle at 20% 15%, rgba(242, 184, 75, .35), transparent 45%), radial-gradient(circle at 85% 90%, rgba(90, 169, 255, .25), transparent 40%), linear-gradient(160deg, #15181f 0%, #0b0d11 100%); }
+.auth-brand::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px); background-size: 36px 36px; mask-image: radial-gradient(circle at 30% 40%, #000, transparent 75%); pointer-events: none; }
+.auth-brand-inner { position: relative; z-index: 1; max-width: 460px; }
+.auth-brand h1 { font-size: 36px; margin: 18px 0 6px; letter-spacing: -.02em; }
+.auth-tagline { font-size: 16px; color: #c9c5bb; line-height: 1.5; margin: 0 0 22px; }
+.auth-features { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 9px; color: #e3e0d8; font-size: 14px; }
+.auth-features li { display: flex; align-items: center; gap: 10px; }
+.auth-check { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(242, 184, 75, .18); color: #ffd27a; font-size: 12px; font-weight: 800; flex: none; }
+.auth-credits { font-size: 12px; color: #8d8a82; margin: 0; }
+.auth-main { display: flex; align-items: center; justify-content: center; padding: 32px; background: var(--bg); overflow: auto; }
+.auth-card { width: min(460px, 94vw); padding: 28px; border-radius: 18px; box-shadow: var(--shadow); }
+.auth-card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; } .auth-card-head h2 { margin: 0; font-size: 20px; }
+.link-btn { background: none; border: 0; padding: 0; color: var(--accent-2); cursor: pointer; font-size: 12.5px; text-decoration: underline; text-underline-offset: 3px; } .link-btn:hover { filter: brightness(1.15); }
+@media (max-width: 860px) { .auth-layout { grid-template-columns: 1fr; } .auth-brand { display: none; } }
+
+/* Finitions modernes : hiérarchie, transitions et surfaces */
+.page-head h1 { font-size: 24px; letter-spacing: -.02em; }
+.panel { transition: box-shadow .16s, border-color .16s; } .panel:hover { border-color: var(--border-strong); }
+.btn.primary:hover { box-shadow: 0 4px 14px rgba(242, 184, 75, .3); } [data-theme="light"] .btn.primary:hover { box-shadow: 0 4px 14px rgba(217, 150, 26, .3); }
+.btn.live:hover { box-shadow: 0 4px 14px rgba(229, 50, 45, .35); }
+.shell > nav a { position: relative; } .shell > nav a.active > span:first-child { color: var(--accent); opacity: 1; }
+.topbar .badge { backdrop-filter: blur(6px); }
+input:disabled, select:disabled, textarea:disabled { opacity: .55; cursor: not-allowed; }
+.field input, .field select, .field textarea { transition: border-color .14s, box-shadow .14s, transform .08s; }
+.toast { border-radius: 10px; }

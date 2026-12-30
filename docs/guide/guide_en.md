@@ -4,7 +4,7 @@
 # Eyambastudio
 <div class="sub">Complete guide to the church audiovisual control room — projection, cameras, video switching, recording and streaming</div>
 
-<div class="meta">Version 0.1 · December 2026 · Designed by Mission Charismatique Les Affranchis (Mica Church) · Developed by Onesime Mbulayi · AGPL-3.0 licence</div>
+<div class="meta">Version 0.2 · December 2026 · Designed by Mission Charismatique Les Affranchis (Mica Church) · Developed by Onesime Mbulayi · AGPL-3.0 licence</div>
 </div>
 
 <div class="toc" markdown="1">
@@ -76,7 +76,21 @@ On first launch, a wizard asks for the **church name**, **language**, **time zon
 ![Login screen](img/en/01_connexion.png)
 *The login screen. The language selector is at the top right.*
 
-Each volunteer then signs in with a local account. Accounts are created by an administrator (see the Settings chapter).
+Each volunteer then signs in with a local account. Accounts are created by an administrator (see the Settings chapter). The username is the one chosen when the account was created: it is **not** an e-mail address.
+
+### Forgotten password or username
+
+The **Forgot password? Create an account** link under the sign-in button opens account recovery. It only works from the application installed on the control-room computer (not from a phone or another PC on the network): whoever has access to that computer already has access to the data.
+
+![Account recovery](img/en/01b_recuperation.png)
+*Account recovery: list of existing accounts, password reset or creation of an administrator.*
+
+1. The list of **existing accounts** appears with their roles: you find the forgotten username.
+2. **Reset password**: type a new password twice (at least 10 characters). Open sessions of that account are closed.
+3. **Create an administrator account**: if no account suits, create a new one with full rights.
+4. The username is copied into the sign-in form: enter the new password.
+
+Every recovery is written to *Settings → Audit log* (author "Control-room computer").
 
 > **Demo version.** In developer mode, `pnpm demo:seed` creates a fictional church with the accounts `admin` / `demo-admin-2026`, `projection` / `demo-projection` and `video` / `demo-video-2026`. These accounts do not exist in a normal installation.
 
@@ -342,7 +356,7 @@ OBS sends **one stream** to Eyambastudio's local ingest; FFmpeg then relays that
 | OBS unreachable | OBS running, WebSocket server enabled, port 4455, password |
 | "FFmpeg not found" | Install FFmpeg or set its path in *Settings → Video engine*, then *Detect again* |
 | Destination in error | URL and key, OBS is sending to the ingest, Internet connection |
-| Forgotten administrator password | Another administrator can reset it; otherwise restore a backup |
+| Forgotten password or username | “Forgot password?” link on the login screen, from the control-room computer (chapter 3) |
 
 ## 14. Security and data
 

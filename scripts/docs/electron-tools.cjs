@@ -14,6 +14,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 /* Liste des captures : nom de fichier, route (hash), clic optionnel sur un bouton (texte, insensible à la casse), thème optionnel. */
 const SHOTS = [
   { name: '01_connexion', route: '/', beforeLogin: true },
+  { name: '01b_recuperation', route: '/', beforeLogin: true, clickSelector: '.auth-card .link-btn' },
   { name: '02_accueil', route: '/' },
   { name: '02b_accueil_clair', route: '/', theme: 'light' },
   { name: '03_cultes', route: '/services' },
@@ -49,7 +50,13 @@ async function capture(uiUrl, outDir, locale, theme = 'dark') {
   await new Promise((r) => { wc.once('did-finish-load', r); wc.reloadIgnoringCache(); });
   await waitFor('.auth-card, .shell');
 
-  for (const s of SHOTS.filter((x) => x.beforeLogin)) await shot(s.name);
+  // Pont de bureau simulé pour illustrer la récupération de compte (le jeton hôte vient du dossier de données de démonstration).
+  if (process.env.EYAMBA_DOC_HOST_TOKEN) await js(`window.eyamba = { info: async () => ({ hostToken: ${JSON.stringify(process.env.EYAMBA_DOC_HOST_TOKEN)} }) }; undefined`);
+  for (const s of SHOTS.filter((x) => x.beforeLogin)) {
+    if (s.clickSelector) { await js(`document.querySelector(${JSON.stringify(s.clickSelector)})?.click(); undefined`); await sleep(900); }
+    await shot(s.name);
+    if (s.clickSelector) { await js(`document.querySelector('.modal-backdrop .btn.ghost, .modal-backdrop .btn')?.click(); undefined`); await sleep(400); }
+  }
 
   // Connexion avec le compte de démonstration (données locales uniquement).
   const user = process.env.EYAMBA_DOC_USER || 'admin'; const pass = process.env.EYAMBA_DOC_PASS || 'demo-admin-2026';

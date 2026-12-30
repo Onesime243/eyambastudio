@@ -9,6 +9,8 @@ import type { AppContext } from '../context.js';
 import { HttpError, type AuthContext } from '../auth/users.js';
 import type { Permission } from '@eyamba/shared';
 import { ROLES, PERMISSIONS, ROLE_PERMISSIONS } from '@eyamba/shared';
+import { createRequire } from 'node:module';
+const APP_VERSION: string = (createRequire(import.meta.url)('../../package.json') as { version: string }).version;
 
 declare module 'fastify' {
   interface FastifyRequest { auth?: AuthContext }
@@ -75,7 +77,7 @@ const ChurchPatch = z.object({ name: z.string().min(1).optional(), timezone: z.s
 function registerCoreRoutes(ctx: AppContext, app: FastifyInstance) {
   const v1 = '/api/v1';
   app.get(`${v1}/system`, async () => ({
-    name: 'Eyambastudio', version: '0.1.0', mode: ctx.cfg.mode, simulatedAllowed: ctx.cfg.allowSimulated, needsSetup: ctx.users.count() === 0,
+    name: 'Eyambastudio', version: APP_VERSION, mode: ctx.cfg.mode, simulatedAllowed: ctx.cfg.allowSimulated, needsSetup: ctx.users.count() === 0,
     church: getChurch(ctx), vaultProvider: ctx.vault.providerName, protocol: 1, roles: ROLES, permissions: PERMISSIONS, rolePermissions: ROLE_PERMISSIONS,
   }));
 
